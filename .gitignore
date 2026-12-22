@@ -1,0 +1,10 @@
+node_modules/
+.lighthouseci/
+.netlify/
+.DS_Store
+Thumbs.db
+*.psd
+# Never commit applications, pupil records or passwords
+private/
+*.csv
+.env
