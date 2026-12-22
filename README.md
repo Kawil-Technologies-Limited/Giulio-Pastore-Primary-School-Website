@@ -1,3 +1,44 @@
 # Giulio Pastore Primary School website
 
-Version 3 of the school website. Start with the [team guide](docs/team-guide.md) and the [upgrade plan](docs/upgrade-plan.md).
+Version 3 of the school website: plain HTML, CSS and JavaScript, hosted on Netlify.
+
+**New to the team?** Read [docs/team-guide.md](docs/team-guide.md) first. It starts from an empty computer.
+
+## See the website on your computer
+
+1. Open this folder in VSCode and install the recommended Live Server extension.
+2. Right-click `site/index.html` and choose **Open with Live Server**.
+
+## Folders
+
+| Folder | What is inside |
+| --- | --- |
+| `site/` | The public website. Netlify publishes only this folder |
+| `partials/` | The header and footer shared by every page |
+| `docs/` | Guides and records for the team |
+| `tools/` | Helper commands |
+
+## Change the header or footer
+
+They are the same on every page, so never edit them inside a page.
+
+1. Install [Node.js](https://nodejs.org) once. It is needed only for these helper commands.
+2. Edit `partials/header.html` or `partials/footer.html`.
+3. In the VSCode terminal, run `npm run sync`. It copies your change into every page.
+
+## Check your work before you push
+
+```bash
+npm run check
+```
+
+It finds broken links, missing photo descriptions and pages with an old header. GitHub runs the same check, plus Lighthouse, on every pull request.
+
+## Guides
+
+- [Team guide](docs/team-guide.md)
+- [Upgrade plan](docs/upgrade-plan.md)
+- [Build a new page](docs/new-page.md)
+- [Forms: Getform now, Netlify Forms later](docs/forms.md)
+- [The school app and offline mode](docs/school-app.md)
+- [Temporary images to replace](docs/image-list.md)
