@@ -2,8 +2,8 @@
    Each section is a time of day. The page background is the sky, so the end
    colour of one section is the start colour of the next. */
 
-.home { --earth: #b81f2a; --day: #e4f5fd; --night: #17204d; overflow-x: clip; }
-.home h2 time { display: block; font-size: 0.62em; line-height: 1.1; color: var(--time, var(--red-deep)); font-variant-numeric: tabular-nums; }
+.home { --sky-soft: #a9dff5; --day: #e4f5fd; --night: #17204d; overflow-x: clip; }
+.home h2 time { display: block; font-size: 0.62em; line-height: 1.1; color: var(--time, var(--royal)); font-variant-numeric: tabular-nums; }
 .home h2 { max-width: 15ch; }
 .home .lede { max-width: 34rem; margin-top: 1.1rem; }
 .home section > .wrap > .actions, .home .night .actions { margin-top: 2rem; }
@@ -64,15 +64,28 @@
   @keyframes turn { to { transform: rotate(360deg); } }
 }
 
+/* Welcome: the first things parents look for */
+.welcome { background: #fff; padding-block: 1rem clamp(3rem, 7vw, 5rem); }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.quick a { display: block; height: 100%; padding: 1rem 1.1rem; border-radius: 1rem; background: var(--royal-wash); color: var(--ink-soft); font-size: var(--step--1); line-height: 1.4; text-decoration: none; transition: background-color 0.2s; }
+.quick strong { display: block; font: 800 1.5rem / 1.1 var(--display); color: var(--royal-deep); }
+.quick a:hover { background: var(--line); }
+.welcome__grid { display: grid; gap: 2rem; align-items: center; margin-top: clamp(3rem, 7vw, 5.5rem); }
+.welcome .button { margin-top: 2rem; }
+@media (min-width: 48rem) { .quick { grid-template-columns: repeat(4, 1fr); } .welcome__grid { grid-template-columns: 1fr 1.7fr; gap: 4rem; } }
+
+.welcome .portrait { max-width: 24rem; }
+@media (max-width: 47.99rem) { .welcome .portrait { display: grid; grid-template-columns: 8rem 1fr; gap: 1.25rem; align-items: center; } .welcome figcaption { margin: 0; } }
+
 /* 8:30 Lessons */
-.lessons { background: linear-gradient(var(--day), #fff); padding-block: clamp(2.5rem, 7vw, 6rem) var(--section); }
+.lessons { background: linear-gradient(#fff, var(--day) 8rem, #fff); padding-block: clamp(2.5rem, 7vw, 6rem) var(--section); }
 .road { display: none; position: relative; margin-top: 1.5rem; }
 .js .road { display: block; }
 .road__map { width: 100%; overflow: visible; }
 .road__map path { fill: none; stroke-linecap: round; }
 .road__edge { stroke: var(--royal-deep); stroke-width: 34; }
 .road__line { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 9 11; }
-.road__done { stroke: var(--red); stroke-width: 34; stroke-dasharray: 0 9999; }
+.road__done { stroke: var(--sky); stroke-width: 34; stroke-dasharray: 0 9999; }
 .road__map--wide { display: none; }
 .stop {
   position: absolute; left: var(--x, 0); top: var(--y, 0); translate: -50% -50%; z-index: 2;
@@ -80,9 +93,9 @@
   font: 800 1.25rem / 1 var(--display); cursor: pointer; transition: background-color 0.2s, scale 0.2s;
 }
 .stop:hover { background: var(--gold); }
-.stop[aria-selected="true"] { background: var(--gold); border-color: var(--red); scale: 1.15; }
+.stop[aria-selected="true"] { background: var(--gold); scale: 1.15; }
 .road__bag { position: absolute; left: 0; top: 0; z-index: 3; width: 2.4rem; margin: -4.6rem 0 0 -1.2rem; pointer-events: none; }
-.blackboard { position: relative; margin-top: 2.25rem; padding: clamp(1.4rem, 4vw, 3rem); border: 0.75rem solid #d99a4e; border-radius: 1rem; background: var(--night); color: #fff; box-shadow: 0 1.2rem 0 -0.4rem #a86d2a; }
+.blackboard { position: relative; margin-top: 2.25rem; padding: clamp(1.4rem, 4vw, 3rem); border: 0.75rem solid var(--royal); border-radius: 1rem; background: var(--night); color: #fff; box-shadow: 0 1.2rem 0 -0.4rem var(--royal-deep); }
 .board { display: grid; gap: 0.75rem 3rem; align-items: center; }
 .board + .board { margin-top: 3rem; }
 .js .board + .board { margin-top: 0; }
@@ -107,7 +120,7 @@
 }
 
 /* 10:30 Break */
-.break { overflow: clip; background: linear-gradient(#fff, #39b8e9 14%); color: var(--ink); padding-top: 4rem; --time: var(--ink); }
+.break { overflow: clip; background: linear-gradient(#fff, var(--sky-soft) 18%); color: var(--ink); padding-top: 4rem; --time: var(--royal-deep); }
 .playground { position: relative; margin-top: 2rem; }
 .toys { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; padding-bottom: 6rem; list-style: none; }
 .toys li { display: flex; gap: 1rem; align-items: center; }
@@ -116,8 +129,8 @@
 .toy svg { width: 42%; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
 .toy--football, .toy--choir, .toy--scouts { border-radius: 50%; }
 .toy--football, .toy--drama { background: #fff; color: var(--ink); }
-.toy--athletics, .toy--dance { background: var(--earth); }
-.toy--choir, .toy--garden { background: var(--gold); color: var(--ink); }
+.toy--athletics { background: var(--royal-deep); }
+.toy--choir { background: var(--gold); color: var(--ink); }
 .toy--scouts { background: var(--night); }
 .playground__caption { display: none; }
 .playground.is-live { height: clamp(27rem, 68svh, 40rem); touch-action: pan-y; }
@@ -132,41 +145,39 @@
 /* 1:00 Lunch */
 .lunch { background: #fff; padding-block: clamp(4rem, 9vw, 7rem); }
 .notices { margin-top: 2rem; }
-.notices__view { overflow-x: auto; padding-block: 1.75rem 2.5rem; background: var(--royal); border-block: 0.75rem solid #d99a4e; }
+.notices__view { overflow-x: auto; padding-block: 1.75rem 2.5rem; background: var(--royal); border-block: 0.75rem solid var(--royal-deep); }
 .notices__view:focus-visible { outline-offset: -8px; outline-color: var(--gold); }
 .notices.is-live .notices__view { overflow: hidden; cursor: grab; }
 .notices__row { display: flex; align-items: flex-start; padding-left: max(var(--gutter), (100vw - 76rem) / 2); touch-action: pan-y pinch-zoom; }
 .note { position: relative; flex: 0 0 min(78vw, 21rem); margin-right: 1.5rem; padding: 0.9rem 0.9rem 1.25rem; background: #fff; box-shadow: 0 0.6rem 1.2rem rgb(23 32 77 / 0.35); rotate: -1.5deg; }
 .note:nth-child(even) { rotate: 1.6deg; margin-top: 1rem; }
-.note::before { content: ""; position: absolute; left: 50%; top: -0.6rem; width: 1.3rem; height: 1.3rem; margin-left: -0.65rem; border-radius: 50%; background: var(--red); box-shadow: inset -3px -3px 0 var(--earth), 0 4px 4px rgb(23 32 77 / 0.35); z-index: 1; }
+.note::before { content: ""; position: absolute; left: 50%; top: -0.6rem; width: 1.3rem; height: 1.3rem; margin-left: -0.65rem; border-radius: 50%; background: var(--red); box-shadow: inset -3px -3px 0 var(--red-deep), 0 4px 4px rgb(23 32 77 / 0.35); z-index: 1; }
 .note img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
 .note h3 { font-size: 1.75rem; line-height: 1.02; margin-bottom: 0.5rem; }
 .note h3 a { color: inherit; text-decoration: none; }
 .note h3 a::after { content: ""; position: absolute; inset: 0; }
 .note h3 a:hover { text-decoration: underline; text-decoration-color: var(--red); }
 .note > time { color: var(--ink-soft); font-size: var(--step--1); }
-.note--gold, .note--red { padding: 1.75rem 1.4rem 1.25rem; }
+.note--gold { padding: 1.75rem 1.4rem 1.25rem; }
 .note--gold { background: var(--gold); }
 .note--gold::before { background: var(--royal); box-shadow: inset -3px -3px 0 var(--royal-deep), 0 4px 4px rgb(23 32 77 / 0.35); }
-.note--gold h3, .note--red h3 { font-size: 2.4rem; line-height: 0.95; }
+.note--gold h3 { font-size: 2.4rem; line-height: 0.95; }
 .note--gold a { color: var(--ink); }
-.note--red { background: var(--earth); color: #fff; }
-.note--red::before { background: var(--gold); box-shadow: 0 4px 4px rgb(23 32 77 / 0.35); }
-.note--red a { color: #fff; }
+.note:not(:has(img)) { padding-top: 1.75rem; padding-inline: 1.4rem; }
 .dates div { padding: 0.6rem 0; border-top: 2px solid var(--ink); }
 .dates dt { font-weight: 700; }
 .dates dd { margin: 0; font: 800 1.55rem / 1.05 var(--display); }
 .notices__buttons { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
 .notices__buttons[hidden] { display: none; }
 .round { width: 3.5rem; height: 3.5rem; padding: 0; display: grid; place-content: center; border: 0; border-radius: 50%; background: var(--royal); cursor: pointer; }
-.round:hover { background: var(--earth); }
+.round:hover { background: var(--royal-deep); }
 .round:disabled { background: var(--line); cursor: default; }
 .round svg { width: 1.7rem; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 4:00 Sports */
-.pitch { background: var(--gold); overflow: clip; }
+.pitch { --time: var(--royal-deep); background: var(--sky-soft); overflow: clip; }
 .pitch__stage { position: relative; padding-block: 4rem 3rem; }
-.pitch__open { position: relative; padding-inline: var(--gutter); min-height: 31rem; }
+.pitch__open { position: relative; padding-inline: var(--gutter); min-height: 27.5rem; }
 .pitch__open h2 { font-size: clamp(4.4rem, 21vw, 11rem); line-height: 0.82; max-width: 6ch; }
 .pitch__open h2 time { font-size: 0.5em; line-height: 1; }
 .pitch__athlete { position: absolute; right: 0; bottom: 0; height: 26rem; width: auto; max-width: none; }
@@ -187,12 +198,12 @@
 }
 
 /* 6:00 Prayer */
-.evening { background: linear-gradient(var(--gold), #f08a45 4rem, #d42c38 8rem, #b81f2a 11rem, #6b2560 68%, var(--night)); color: #fff; padding-block: clamp(11rem, 20vw, 17rem) 5rem; --time: var(--gold); }
+.evening { background: linear-gradient(var(--sky-soft), #39b8e9 3.5rem, var(--royal) 9rem, var(--royal-deep) 60%, var(--night)); color: #fff; padding-block: clamp(11rem, 20vw, 17rem) 5rem; --time: var(--gold); }
 .windows { display: grid; gap: 3rem 2rem; margin-top: 3rem; list-style: none; }
 .windows h3 { font-size: var(--step-2); margin-top: 1.25rem; }
 .windows p { margin-top: 0.5rem; }
 .windows a { color: var(--gold); }
-.window { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 50vw 50vw 0 0; border: 0.6rem solid var(--gold); background: var(--night); }
+.window { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 50vw 50vw 0 0; border: 0.5rem solid #fff; background: var(--night); }
 .window img { width: 100%; height: 116%; object-fit: cover; }
 @media (min-width: 48rem) { .windows { grid-template-columns: repeat(3, 1fr); } .windows li:nth-child(2) { margin-top: 5rem; } .windows li:nth-child(3) { margin-top: 10rem; } }
 
@@ -213,6 +224,13 @@
   .night__stars circle:nth-child(5n) { animation: twinkle 5s ease-in-out infinite alternate-reverse; }
   @keyframes twinkle { to { opacity: 0.2; } }
 }
+
+/* What parents say */
+.voices { background: var(--night); color: #fff; padding-bottom: 4rem; }
+.voices__grid { display: grid; gap: 2.5rem 4rem; margin-top: 2rem; }
+.voices blockquote p { font: 800 clamp(1.8rem, 1.4rem + 1.8vw, 2.9rem) / 1.06 var(--display); text-wrap: balance; }
+.voices blockquote footer { margin-top: 1rem; color: #d5dcf6; }
+@media (min-width: 48rem) { .voices__grid { grid-template-columns: 1fr 1fr; } }
 
 /* Tomorrow */
 .tomorrow { background: linear-gradient(var(--night), #22327e 20%, #3850b2 52%, #39b8e9 92%); color: #fff; padding-top: 5rem; overflow: clip; text-align: center; }

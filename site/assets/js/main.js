@@ -1,7 +1,7 @@
 // Shared behaviour for every page. The site still works if this file fails to load.
 document.documentElement.classList.add('js');
 
-for (const el of document.querySelectorAll('[data-year]')) {
+for (const el of document.querySelectorAll('span[data-year]')) {
   el.textContent = new Date().getFullYear();
 }
 

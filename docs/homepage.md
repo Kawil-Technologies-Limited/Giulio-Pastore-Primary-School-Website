@@ -16,7 +16,11 @@ Find `<!-- 1:00 Lunch -->`. Copy one whole `<article class="note">` to `</articl
 
 ## Change fees
 
-Find the class, for example `id="class-p4"`. Change the amounts there, on the red notice, in the Boarding section and on the fees page.
+Find the class, for example `id="class-p4"`. Change the amounts there, on the lunch notice, in the Boarding section and on the fees page.
+
+## Colours
+
+Blue leads. Gold is only for the main button, the sun and the selected item. Red is only for tiny details. Check any new text colour at https://webaim.org/resources/contrastchecker/ and aim for 4.5 or more.
 
 ## Libraries
 

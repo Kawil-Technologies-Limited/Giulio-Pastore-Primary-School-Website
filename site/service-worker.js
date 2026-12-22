@@ -5,7 +5,7 @@
 // When a file in SHELL is renamed, change it here too. Raise VERSION to clear old saved files.
 importScripts('/assets/js/outbox.js');
 
-const VERSION = 'school-files-v3.1.0';
+const VERSION = 'school-files-v3.1.2';
 const PAGES = 'school-pages';
 const SLOW = 4000; // milliseconds to wait before using a saved copy
 const MOST_PAGES = 40;
@@ -15,6 +15,8 @@ const SHELL = [
   '/offline.html',
   '/assets/css/main.css',
   '/assets/css/home.css',
+  '/assets/css/about.css',
+  '/assets/js/about.js',
   '/assets/js/main.js',
   '/assets/js/home.js',
   '/assets/js/app.js',
@@ -28,7 +30,7 @@ const SHELL = [
   '/manifest.json',
 ];
 // Saved after installing, so they open offline even if never visited. Add key pages as they are built.
-const KEY_PAGES = ['/'];
+const KEY_PAGES = ['/', '/about-us.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

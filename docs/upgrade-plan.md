@@ -110,6 +110,8 @@ The look comes from the school badge: its colours, its shield, its rays of light
 
 Headings use Bricolage Grotesque in its narrow width, so they can be very large on a phone. Body text uses Andika, which was designed for people learning to read.
 
+**How the colours share the work.** Blue leads on every page, on white or pale blue. Gold marks the one thing to do or the thing that is selected. Red appears only in tiny details, such as a pin. Never put two strong colours side by side as backgrounds.
+
 **Mobile comes first.** Each page is designed at 360 pixels wide, then widened for tablets and computers. On phones, the main links sit in a bar at the bottom of the screen, within reach of the thumb.
 
 No one can promise an award, and the 2025 award year has passed. The practical goal is a site good enough to submit in 2027. Awwwards, a leading web design award, scores [design 40%, usability 30%, creativity 20% and content 10%](https://awwwards.com/about-evaluation), so each page is reviewed against those four.
