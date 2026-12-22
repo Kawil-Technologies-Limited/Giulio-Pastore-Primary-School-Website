@@ -8,6 +8,10 @@ Remove a row when its image has been replaced (step 3.7.1).
 | `style-guide.html` | placehold.co "Debate team" | Debate champions photo, 1200 px |
 | `style-guide.html` | placehold.co "Charity visit" | Hearts in Action photo, 1200 px |
 
+## Contact photo
+
+`img/contact/parents.webp` (992 px) and `parents-720.webp` come from the version 2 "parent clinic" photo. A larger original, 1600 px or wider, will look sharper on computers.
+
 ## Homepage photos
 
 The photos in `site/assets/img/home/` are small copies of photos on the version 2 website. To use a better photo, save it under the same name and size.

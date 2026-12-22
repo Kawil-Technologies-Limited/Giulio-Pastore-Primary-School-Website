@@ -57,6 +57,7 @@ for (const form of document.querySelectorAll('form[data-app-form]')) {
       if (await self.outbox.post(saved)) {
         status.textContent = 'Message sent. The school will reply to you.';
         form.reset();
+        form.dispatchEvent(new Event('form-done'));
       } else {
         status.textContent = 'The message was not accepted. Please call the school on 0774 232 363.';
       }
@@ -67,6 +68,7 @@ for (const form of document.querySelectorAll('form[data-app-form]')) {
         await worker?.sync?.register('send-forms').catch(() => {});
         status.textContent = 'Saved on this phone. It will be sent when you are back online.';
         form.reset();
+        form.dispatchEvent(new Event('form-done'));
       } catch {
         status.textContent = 'You are offline and this phone could not save the message. Please try again later.';
       }
