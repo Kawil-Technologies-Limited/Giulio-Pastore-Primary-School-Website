@@ -17,7 +17,7 @@ Version 3 rebuilds the school website page by page in nine phases, from 3.0 (fou
 | Approve this plan and start 3.0 | Yes, after your comments | Any code |
 | Keep the GitHub repository public or make it private | Keep it public. Netlify’s Free and Personal plans [do not include private organisation repositories](https://www.netlify.com/pricing/); Pro does, at $20 a month | 3.0.1 |
 | Which Netlify account holds the new project, and on which plan | Use the account that Kawil will keep long term | 3.0.2 |
-| Homepage design direction | Choose from two samples built in step 3.0.3 | 3.1 |
+| Homepage design direction | "One school day". The two samples from step 3.0.3 were not chosen | 3.1 |
 | Correct school facts (listed under “Facts to confirm”) | The headteacher confirms them in writing | 3.1 |
 
 ## Where the website is today
@@ -108,7 +108,7 @@ The look comes from the school badge: its colours, its shield, its rays of light
 | Tertiary | Red of the inner line | `#E6343F` | Small accents and important notices |
 | Accent | Gold of the rays | `#FFD564` | Rays and the main “Apply” button |
 
-Headings use Besley, a sturdy typeface in the style of classic school books. Body text uses Andika, which was designed for people learning to read.
+Headings use Bricolage Grotesque in its narrow width, so they can be very large on a phone. Body text uses Andika, which was designed for people learning to read.
 
 **Mobile comes first.** Each page is designed at 360 pixels wide, then widened for tablets and computers. On phones, the main links sit in a bar at the bottom of the screen, within reach of the thumb.
 
@@ -120,10 +120,10 @@ Motion is used with care: one strong opening moment per page, gentle reveals on 
 
 | Library | Used for | Pages | Licence |
 | --- | --- | --- | --- |
-| GSAP 3.15, with ScrollTrigger and SplitText | Headline and scroll animation | Home, About, Jubilee | [Free for commercial use](https://gsap.com/community/standard-license/) |
+| GSAP 3.15, with ScrollTrigger and MotionPath | Headline and scroll animation | Home, About, Jubilee | [Free for commercial use](https://gsap.com/community/standard-license/) |
 | Lenis 1.3 | Smooth scrolling on computers only | Home, Jubilee | MIT |
-| Swiper 14 | Touch-friendly sliders | Home, School life | MIT |
-| PhotoSwipe 5.4 | Full-screen photo viewer | Gallery, News, Jubilee | MIT |
+| Embla Carousel 8.6, and Matter.js 0.20 on the homepage | Swiping notice board, and club shapes that fall and bounce | Home, School life | MIT |
+| PhotoSwipe 5.4 | Full-screen photo viewer | Home, Gallery, News, Jubilee | MIT |
 
 Each library loads only on the pages that use it. jQuery, Bootstrap, Font Awesome, Owl Carousel, Lightbox, WOW, Waypoints, Easing, Animate.css and Elfsight are all removed. A plain WhatsApp button replaces the Elfsight chat widget. Google Analytics stays. The Tawk.to live chat and Google Translate slow every page, so the plan is to drop both unless the school uses them.
 
@@ -287,4 +287,5 @@ Work starts with step 3.0.1 once this plan is approved. The GitHub repository is
 
 - [ ] Push the folder structure, README, changelog and both documents to GitHub (3.0.1)
 - [ ] Guide the Kawil lead through the new Netlify project (3.0.2)
-- [ ] Build two homepage samples to choose from (3.0.3)
+- [x] Build two homepage samples to choose from (3.0.3)
+- [x] Replace them with the "one school day" homepage (3.1.1)

@@ -1,6 +1,6 @@
 {
   "name": "giulio-pastore-website",
-  "version": "3.0.7",
+  "version": "3.1.1",
   "private": true,
   "type": "module",
   "description": "Helper commands only. The website itself needs no build step.",

@@ -6,9 +6,9 @@
 @layer base, layout, parts, sections;
 
 @font-face {
-  font-family: "Besley";
-  src: url("/assets/fonts/besley.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Bricolage Condensed";
+  src: url("/assets/fonts/bricolage-condensed.woff2") format("woff2");
+  font-weight: 600 800;
   font-display: swap;
 }
 @font-face {
@@ -25,9 +25,9 @@
 }
 /* Fallbacks shaped like the real fonts, so text does not jump when they load */
 @font-face {
-  font-family: "Besley Fallback";
-  src: local("Georgia"), local("Gelasio");
-  size-adjust: 108%;
+  font-family: "Bricolage Fallback";
+  src: local("Arial Narrow"), local("Roboto Condensed"), local("Liberation Sans Narrow"), local("Arial");
+  size-adjust: 98%;
 }
 @font-face {
   font-family: "Andika Fallback";
@@ -54,15 +54,15 @@
   --line: #cfd6ee;
   --paper: #ffffff;
 
-  --display: "Besley", "Besley Fallback", Georgia, serif;
+  --display: "Bricolage Condensed", "Bricolage Fallback", "Arial Narrow", sans-serif;
   --body: "Andika", "Andika Fallback", Verdana, sans-serif;
 
   --step--1: 0.9375rem;
   --step-0: 1.0625rem;
   --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
-  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
-  --step-4: clamp(2.3rem, 1.5rem + 3.6vw, 4.5rem);
+  --step-2: clamp(1.75rem, 1.5rem + 1.1vw, 2.4rem);
+  --step-3: clamp(2.6rem, 1.8rem + 3.8vw, 5rem);
+  --step-4: clamp(3rem, 1.9rem + 5vw, 6.5rem);
 
   --gutter: clamp(1rem, 4vw, 3rem);
   --section: clamp(3.5rem, 9vw, 7rem);
@@ -83,14 +83,14 @@
   img, svg { display: block; max-width: 100%; height: auto; }
   h1, h2, h3 {
     font-family: var(--display);
-    font-weight: 750;
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   h1 { font-size: var(--step-4); }
   h2 { font-size: var(--step-3); }
-  h3, .h3 { font-size: var(--step-1); line-height: 1.25; }
+  h3, .h3 { font-size: calc(var(--step-1) * 1.15); line-height: 1.12; }
   p, li { text-wrap: pretty; }
   ul[class], ol[class], nav ul { list-style: none; padding: 0; }
   a { color: var(--royal); text-underline-offset: 0.2em; }
@@ -237,7 +237,7 @@
   .site-header__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
   .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--royal-deep); text-decoration: none; }
   .brand img { width: 3.25rem; height: 3.25rem; }
-  .brand__name { font: 800 1.1rem / 1.1 var(--display); letter-spacing: -0.01em; }
+  .brand__name { font: 800 1.35rem / 1 var(--display); letter-spacing: -0.01em; }
   .brand__name span { display: block; font: 400 0.8125rem / 1.35 var(--body); color: var(--ink-soft); letter-spacing: 0; white-space: nowrap; }
   .main-nav, .header-portal { display: none; }
   .site-header__actions { display: flex; align-items: center; gap: 1.25rem; }
@@ -284,10 +284,11 @@
   }
 
   /* Footer */
-  .site-footer { background: var(--royal-deep); color: #fff; margin-top: clamp(5rem, 13vw, 10rem); padding-bottom: 1.5rem; }
+  .site-footer { background: var(--royal-deep); color: #fff; padding-bottom: 1.5rem; overflow: clip; }
+  main + .site-footer { border-top: 0.75rem solid var(--gold); }
+  .site-footer__motto { font: 800 12.6vw / 0.8 var(--display); letter-spacing: -0.02em; white-space: nowrap; text-align: center; color: var(--sky); padding-top: 0.3em; }
   .site-footer a { color: #fff; }
   .site-footer :focus-visible { outline-color: var(--gold); }
-  .ribbon--footer { --slant: 6deg; font-size: clamp(1.2rem, 4.2vw, 2.6rem); overflow: visible; transform: translateY(-50%); }
   .site-footer__grid { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 7vw, 5rem) 2.5rem; }
   .site-footer h2 { font-size: var(--step-1); margin-bottom: 0.9rem; }
   .site-footer__about img { width: 6rem; height: 6rem; margin-bottom: 1rem; }
@@ -302,52 +303,6 @@
   @media (min-width: 64rem) {
     .site-footer__grid { grid-template-columns: 1fr 1.5fr 1.2fr; gap: 4rem; }
     .site-footer__legal { grid-template-columns: 1fr auto; }
-  }
-
-  /* Class finder: pencils that grow from Baby class to Primary Seven */
-  .class-finder { display: grid; gap: 1.75rem; }
-  .pencils { display: none; grid-template-columns: repeat(10, 1fr); gap: clamp(3px, 1vw, 14px); align-items: end; }
-  .js .pencils { display: grid; }
-  .pencil {
-    --body: var(--royal); --tall: 5.5rem;
-    display: grid; grid-template-rows: auto 1fr; height: var(--tall); padding: 0; border: 0; background: none; cursor: pointer;
-    transition: transform 0.2s;
-  }
-  .pencil:nth-child(2) { --tall: 6.2rem; }
-  .pencil:nth-child(3) { --tall: 6.9rem; }
-  .pencil:nth-child(4) { --tall: 7.8rem; }
-  .pencil:nth-child(5) { --tall: 8.5rem; }
-  .pencil:nth-child(6) { --tall: 9.2rem; }
-  .pencil:nth-child(7) { --tall: 9.9rem; }
-  .pencil:nth-child(8) { --tall: 10.6rem; }
-  .pencil:nth-child(9) { --tall: 11.3rem; }
-  .pencil:nth-child(10) { --tall: 12rem; }
-  .pencil:nth-child(-n + 3) { --body: #0f74a3; }
-  .pencil::before {
-    content: ""; justify-self: stretch; height: 1.7rem;
-    background: linear-gradient(var(--body) 32%, #f6dcb8 32%);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  }
-  .pencil span {
-    display: grid; align-content: end; justify-items: center; padding-bottom: 0.9rem;
-    background: var(--body); color: #fff; font-weight: 700; font-size: clamp(0.875rem, 2.6vw, 1.15rem);
-    border-bottom: 0.6rem solid var(--red);
-  }
-  .pencil:hover { transform: translateY(-4px); }
-  .pencil[aria-selected="true"] { --body: var(--gold); transform: translateY(-0.6rem); }
-  .pencil[aria-selected="true"] span { color: var(--ink); }
-  .class-panel { display: grid; gap: 1.25rem 3rem; align-items: start; }
-  .class-panel + .class-panel { margin-top: 2.5rem; }
-  .js .class-panel + .class-panel { margin-top: 0; }
-  .class-panel[hidden] { display: none; }
-  .class-panel :is(h2, h3) { font-size: var(--step-2); }
-  .class-panel p { margin-top: 0.5rem; }
-  .class-panel small { display: block; margin-top: 0.75rem; color: var(--ink-soft); font-size: var(--step--1); }
-  @media (min-width: 48rem) {
-    .class-panel { grid-template-columns: 1fr 1fr; }
-    .pencils { max-width: 52rem; }
-    .pencil { height: calc(var(--tall) * 1.6); }
-    .pencil::before { height: 4.2rem; }
   }
 
   /* School day: a real sequence, so it is drawn as a line of times */

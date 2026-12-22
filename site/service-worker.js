@@ -5,7 +5,7 @@
 // When a file in SHELL is renamed, change it here too. Raise VERSION to clear old saved files.
 importScripts('/assets/js/outbox.js');
 
-const VERSION = 'school-files-v3.0.7';
+const VERSION = 'school-files-v3.1.0';
 const PAGES = 'school-pages';
 const SLOW = 4000; // milliseconds to wait before using a saved copy
 const MOST_PAGES = 40;
@@ -14,14 +14,17 @@ const MOST_FILES = 120;
 const SHELL = [
   '/offline.html',
   '/assets/css/main.css',
+  '/assets/css/home.css',
   '/assets/js/main.js',
+  '/assets/js/home.js',
   '/assets/js/app.js',
   '/assets/js/outbox.js',
-  '/assets/fonts/besley.woff2',
+  '/assets/fonts/bricolage-condensed.woff2',
   '/assets/fonts/andika-400.woff2',
   '/assets/fonts/andika-700.woff2',
   '/assets/img/brand/badge-128.webp',
   '/assets/img/brand/favicon.png',
+  '/assets/img/home/learners-560.webp',
   '/manifest.json',
 ];
 // Saved after installing, so they open offline even if never visited. Add key pages as they are built.
