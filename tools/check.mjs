@@ -5,9 +5,9 @@ import { pages, applyPartials, site } from './lib.mjs';
 
 // Pages planned for a later phase. Remove a name when its page is built.
 const planned = new Set([
-  'boarding', 'circulars',
+  'circulars',
   'golden-jubilee-celebration-2024', 'job-application', 'privacy', 'safeguarding', 'school-events',
-  'school-gallery', 'school-life', 'school-news', 'school-staff',
+  'school-gallery', 'school-news',
 ]);
 
 const problems = [];

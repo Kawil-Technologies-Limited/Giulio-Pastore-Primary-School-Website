@@ -41,5 +41,6 @@ It finds broken links, missing photo descriptions and pages with an old header. 
 - [Build a new page](docs/new-page.md)
 - [Forms: Getform now, Netlify Forms later](docs/forms.md)
 - [Change fees and requirements](docs/fees.md)
+- [Change the staff list](docs/staff.md)
 - [The school app and offline mode](docs/school-app.md)
 - [Temporary images to replace](docs/image-list.md)

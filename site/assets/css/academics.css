@@ -40,9 +40,6 @@
 .stage h3 { font-size: var(--step-3); }
 .stage__who { margin: 0.35rem 0 1rem; font-weight: 700; color: var(--royal); }
 .stage__by { margin-top: 1rem; font-weight: 700; }
-.ticks { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
-.ticks li { position: relative; padding-left: 2rem; }
-.ticks li::before { content: ""; position: absolute; left: 0.3rem; top: 0.35rem; width: 0.5rem; height: 0.95rem; border: solid var(--royal); border-width: 0 3px 3px 0; rotate: 42deg; }
 @media (min-width: 64rem) {
   .stage { grid-template-columns: 1.15fr 1fr; gap: 5rem; align-items: center; margin-top: 5rem; }
   .stage:nth-of-type(even) > img { order: 2; }
