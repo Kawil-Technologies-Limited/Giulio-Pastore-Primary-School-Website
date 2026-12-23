@@ -2,6 +2,10 @@
 
 Version numbers read 3, then the phase, then the step. Newest first.
 
+## 3.8 Launch (in review)
+
+- 3.8.1 Launch guide, sitemap, and two new commands: `npm run check:launch` before launch and `npm run check:live` after it
+
 ## 3.7 Final go-over (in review)
 
 - 3.7.3 Every page tested again: Lighthouse, contrast, five screen sizes, all forms, offline mode

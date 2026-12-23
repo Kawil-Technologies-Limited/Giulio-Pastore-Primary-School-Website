@@ -49,6 +49,18 @@ for (const [item, from, , to] of read('school-events.html').matchAll(/<li class=
   if (!item.includes(`datetime="${from}"`)) report('data-from and datetime must be the same date');
 }
 
+// The sitemap lists every page that Google may show
+const listed = new Set([...readFileSync(join(site, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url));
+for (const file of pages()) {
+  const html = readFileSync(file, 'utf8');
+  const address = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const hidden = /<meta name="robots" content="noindex/.test(html);
+  if (!hidden && !address) problems.push(`${relative(site, file)}: has no canonical address`);
+  else if (!hidden && !listed.has(address)) problems.push(`sitemap.xml: ${address} is missing`);
+  if (!hidden) listed.delete(address);
+}
+for (const address of listed) problems.push(`sitemap.xml: ${address} is not a public page`);
+
 // A fee shown anywhere must match the fees page
 const fees = new Set([...readFileSync(join(site, 'fees.html'), 'utf8').matchAll(/data-(?:fee|amount)="(\d+)"/g)].map(([, amount]) => Number(amount)));
 for (const file of pages()) {
