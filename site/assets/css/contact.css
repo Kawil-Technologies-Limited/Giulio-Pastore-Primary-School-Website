@@ -12,7 +12,7 @@
 @media (max-width: 39.99rem) { .reach__ways a { grid-template-columns: 1fr; } .reach__ways svg { grid-row: auto; margin-bottom: 0.4rem; } }
 @media (min-width: 64rem) { .reach__ways { grid-template-columns: repeat(4, 1fr); } .reach__ways a { padding: 1.25rem; } }
 
-/* The form is a page from an exercise book */
+/* The message form. The exercise-book page and topic buttons are in main.css */
 .write { overflow: clip; }
 .write__grid { display: grid; gap: 2rem; }
 .write__words .lede { margin-top: 1rem; max-width: 32rem; }
@@ -21,27 +21,7 @@
 .plane__far { fill: #fff; }
 .plane__fold { fill: #8fa2e2; }
 .plane__near { fill: #d5dcf6; }
-.exercise-page {
-  position: relative; padding: 2rem 1.1rem 2rem 2.6rem; background: #fff; border-radius: 0.4rem 1.5rem 1.5rem 0.4rem;
-  box-shadow: 0 1.25rem 3rem -1.25rem rgb(23 32 77 / 0.35);
-}
-.exercise-page::before { content: ""; position: absolute; inset: 0 auto 0 1.5rem; width: 2px; background: var(--red); opacity: 0.55; }
-.exercise-page .form { max-width: none; }
-.exercise-page textarea {
-  line-height: 2.25rem; padding-block: 0; resize: vertical;
-  background: repeating-linear-gradient(#fff 0 calc(2.25rem - 1px), var(--line) calc(2.25rem - 1px) 2.25rem) local;
-}
-.field__optional { font-weight: 400; color: var(--ink-soft); }
-.topics { display: flex; flex-wrap: wrap; gap: 0.6rem; min-width: 0; padding: 0; border: 0; }
-.topics legend { margin-bottom: 0.6rem; padding: 0; font-weight: 700; }
-.topic { position: relative; }
-.topic input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.topic span { display: block; padding: 0.6rem 1.1rem; border: 2px solid #7a86b8; border-radius: 2rem; background: #fff; }
-.topic input:hover + span { background: var(--royal-wash); }
-.topic input:checked + span { background: var(--gold); border-color: var(--ink); font-weight: 700; }
-.topic input:focus-visible + span { outline: 3px solid var(--royal); outline-offset: 3px; }
 .topic-help { padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--royal-wash); }
-@media (min-width: 40rem) { .exercise-page { padding: 3rem 3rem 3rem 5rem; } .exercise-page::before { left: 3.25rem; } }
 @media (min-width: 64rem) {
   .write__grid { grid-template-columns: 1fr 1.25fr; gap: 5rem; }
   .write__words { position: sticky; z-index: 2; top: 8rem; align-self: start; }

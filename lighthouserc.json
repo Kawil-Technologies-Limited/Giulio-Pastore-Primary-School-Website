@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./site",
-      "url": ["http://localhost/index.html", "http://localhost/about-us.html", "http://localhost/contact-us.html"],
+      "url": ["http://localhost/index.html", "http://localhost/about-us.html", "http://localhost/contact-us.html", "http://localhost/admissions.html", "http://localhost/fees.html", "http://localhost/academic-program.html"],
       "numberOfRuns": 3
     },
     "assert": {

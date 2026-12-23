@@ -5,7 +5,7 @@ import { pages, applyPartials, site } from './lib.mjs';
 
 // Pages planned for a later phase. Remove a name when its page is built.
 const planned = new Set([
-  'academic-program', 'admissions', 'boarding', 'circulars', 'fees',
+  'boarding', 'circulars',
   'golden-jubilee-celebration-2024', 'job-application', 'privacy', 'safeguarding', 'school-events',
   'school-gallery', 'school-life', 'school-news', 'school-staff',
 ]);
@@ -23,6 +23,8 @@ for (const file of pages()) {
   if (!/<title>[^<]+<\/title>/.test(live)) report('has no title');
   if (!/<meta name="description" content="[^"]{50,170}"/.test(live)) report('needs a description of 50 to 170 characters');
   if (/\sstyle="/.test(live)) report('uses style="...". Put styles in assets/css');
+  const ids = [...live.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) report(`uses id="${id}" more than once`);
   for (const [tag] of live.matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt="/.test(tag)) report(`photo without alt text: ${tag.slice(0, 80)}`);
     if (!/\swidth="\d+"/.test(tag) || !/\sheight="\d+"/.test(tag)) report(`photo without width and height: ${tag.slice(0, 80)}`);
@@ -32,6 +34,16 @@ for (const file of pages()) {
     const target = url.endsWith('/') ? `${url}index.html` : url;
     if (planned.has(target.slice(1).replace(/\.html$/, ''))) continue;
     if (!existsSync(join(site, target))) report(`broken link: ${url}`);
+  }
+}
+
+// A fee shown anywhere must match the fees page
+const fees = new Set([...readFileSync(join(site, 'fees.html'), 'utf8').matchAll(/data-(?:fee|amount)="(\d+)"/g)].map(([, amount]) => Number(amount)));
+for (const file of pages()) {
+  const name = relative(site, file);
+  if (['fees.html', 'style-guide.html'].includes(name)) continue;
+  for (const [text, amount] of readFileSync(file, 'utf8').matchAll(/UGX ([\d,]+)/g)) {
+    if (!fees.has(Number(amount.replaceAll(',', '')))) problems.push(`${name}: ${text} is not on the fees page`);
   }
 }
 
