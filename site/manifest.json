@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Giulio Pastore Primary School",
+  "short_name": "Giulio Pastore",
+  "description": "School news, term dates, fees and contacts for Giulio Pastore Primary School, Kitgum.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3850b2",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/assets/img/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Term dates and events", "short_name": "Term dates", "url": "/school-events.html", "icons": [{ "src": "/assets/img/brand/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Fees and requirements", "short_name": "Fees", "url": "/fees.html", "icons": [{ "src": "/assets/img/brand/icon-192.png", "sizes": "192x192" }] },
+    { "name": "School news", "short_name": "News", "url": "/school-news.html", "icons": [{ "src": "/assets/img/brand/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "/assets/img/app/home.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "The school day on the homepage" },
+    { "src": "/assets/img/app/fees.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Fees and what to bring for each class" },
+    { "src": "/assets/img/app/events.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Term dates on a wall calendar" },
+    { "src": "/assets/img/app/news.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "School news" },
+    { "src": "/assets/img/app/home-wide.webp", "sizes": "1440x900", "type": "image/webp", "form_factor": "wide", "label": "The homepage on a computer" }
+  ]
+}

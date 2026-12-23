@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Style guide | Giulio Pastore Primary School, Kitgum</title>
+  <meta name="description" content="The shared colours, type, buttons, cards and forms used on every page of the Giulio Pastore Primary School website.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3850b2">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/img/brand/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/andika-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/style-guide.css">
+  <script src="/assets/js/main.js" type="module"></script>
+  <script src="/assets/js/app.js" type="module"></script>
+</head>
+<body>
+<!-- header:start (shared: edit partials/header.html, then run "npm run sync") -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <button class="app-back" type="button" data-app-back hidden aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <a class="brand" href="/">
+      <img src="/assets/img/brand/badge-128.webp" alt="" width="128" height="128">
+      <span class="brand__name">Giulio Pastore <span>Pre-Primary &amp; Primary School</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="/about-us.html">About</a></li>
+        <li><a href="/academic-program.html">Academics</a></li>
+        <li><a href="/admissions.html">Admissions</a></li>
+        <li><a href="/school-life.html">School life</a></li>
+        <li><a href="/school-news.html">News &amp; events</a></li>
+        <li><a href="/school-gallery.html">Gallery</a></li>
+        <li><a href="/contact-us.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="text-link header-portal" href="https://portal.giuliopastore.sc.ug">Parent portal</a>
+      <button class="button button--quiet button--small" type="button" data-install hidden>Get the app</button>
+      <a class="button button--gold button--small" href="/admissions.html">Apply</a>
+    </div>
+  </div>
+</header>
+<!-- header:end -->
+
+<main id="main">
+<section class="section">
+  <div class="wrap">
+    <h1>Style guide</h1>
+    <p class="lede">Copy these parts when you build a page, so every page follows the same theme.</p>
+  </div>
+</section>
+<section class="section section--sky">
+  <div class="wrap">
+    <div class="section__intro"><h2>Colours</h2><p>All four come from the school badge.</p></div>
+    <ul class="swatches">
+      <li class="swatch swatch--royal"><strong>Royal blue</strong>Primary<code>#3850B2</code></li>
+      <li class="swatch swatch--sky"><strong>Sky blue</strong>Secondary<code>#39B8E9</code></li>
+      <li class="swatch swatch--red"><strong>Red</strong>Tertiary<code>#E6343F</code></li>
+      <li class="swatch swatch--gold"><strong>Gold</strong>Accent<code>#FFD564</code></li>
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap stack">
+    <h2>Buttons</h2>
+    <div class="actions">
+      <a class="button" href="#main">Main button</a>
+      <a class="button button--gold" href="#main">Apply button</a>
+      <a class="button button--outline" href="#main">Second choice</a>
+      <button class="button button--quiet" type="button">Quiet button</button>
+    </div>
+    <h2>Notice</h2>
+    <p class="notice"><strong>No cash payments.</strong> Pay all fees with the school pay code on the report card.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__intro"><h2>School news</h2></div>
+    <div class="cards">
+      <article class="card">
+        <img src="/assets/img/life/clubs-1-480.webp" alt="Debaters receive their trophy from the headteacher" width="480" height="360" loading="lazy">
+        <time datetime="2025-09-01">1 September 2025</time>
+        <h3><a href="/school-news.html">Our debaters are Kitgum Municipality champions</a></h3>
+        <p>The team won the 2025 Northern Uganda Debate Council competition.</p>
+      </article>
+      <article class="card">
+        <img src="/assets/img/life/charity-1-480.webp" alt="Pupils hold up brooms, ready to clean the neighbourhood" width="480" height="320" loading="lazy">
+        <time datetime="2025-07-11">11 July 2025</time>
+        <h3><a href="/school-news.html">Hearts in Action: a visit every month</a></h3>
+        <p>Pupils and staff take food, clothes and company to neighbours in need.</p>
+      </article>
+      <article class="card">
+        <img src="/assets/img/life/tours-1-480.webp" alt="Pupils in front of a large ferry on Lake Victoria" width="480" height="320" loading="lazy">
+        <time datetime="2025-08-18">18 August 2025</time>
+        <h3><a href="/school-news.html">Two days exploring Entebbe and Kampala</a></h3>
+        <p>The study tour took in Parliament, Namugongo and the wildlife centre.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__intro"><h2>Table</h2></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Example fees table">
+      <table>
+        <caption>Primary fees for Term 3, 2026</caption>
+        <thead><tr><th scope="col">Class</th><th scope="col">Option</th><th scope="col">Fee for the term</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">P1 to P6</th><td>Without lunch</td><td>UGX 214,000</td></tr>
+          <tr><th scope="row">P1 to P6</th><td>With lunch</td><td>UGX 314,000</td></tr>
+          <tr><th scope="row">P7</th><td>Boarding</td><td>UGX 569,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="section section--sky">
+  <div class="wrap">
+    <div class="section__intro"><h2>Questions</h2></div>
+    <details class="question" open><summary>Do you accept children of other faiths?</summary><p>Yes. We welcome children of every faith and background.</p></details>
+    <details class="question"><summary>Do you have boarding?</summary><p>Yes, for primary pupils. Boarding is required in Primary Seven.</p></details>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__intro"><h2>Form</h2><p>This example does not send. See docs/forms.md for the working version.</p></div>
+    <form class="form" action="#main">
+      <div class="field"><label for="name">Your full name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-help"><small id="phone-help">For example 0774 232 363</small></div>
+      <div class="field"><label for="topic">What is it about?</label><select id="topic" name="subject" required><option value="">Choose a topic</option><option>Admission</option><option>Fees</option><option>Boarding</option></select></div>
+      <div class="field"><label for="message">Your message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Agreed" required><span>The school may use these details to answer me.</span></label>
+      <button class="button" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- footer:start (shared: edit partials/footer.html, then run "npm run sync") -->
+<footer class="site-footer" id="site-footer">
+  <p class="site-footer__motto" lang="la">In Christo Educamus</p>
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__about">
+      <img src="/assets/img/brand/badge-128.webp" alt="School badge" width="128" height="128" loading="lazy">
+      <p>A Catholic nursery and primary school in Kitgum, under the Archdiocese of Gulu. Founded in 1974.</p>
+      <p>Registered with the Ministry of Education and Sports, number PPS/G/26.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Find your way</h2>
+      <ul class="link-columns">
+        <li><a href="/about-us.html">About us</a></li>
+        <li><a href="/school-staff.html">Staff and leadership</a></li>
+        <li><a href="/academic-program.html">Academics</a></li>
+        <li><a href="/admissions.html">Admissions</a></li>
+        <li><a href="/fees.html">Fees and requirements</a></li>
+        <li><a href="/boarding.html">Boarding</a></li>
+        <li><a href="/school-life.html">School life</a></li>
+        <li><a href="/school-news.html">School news</a></li>
+        <li><a href="/school-events.html">Events and term dates</a></li>
+        <li><a href="/circulars.html">Parent circulars</a></li>
+        <li><a href="/school-gallery.html">Photo gallery</a></li>
+        <li><a href="/golden-jubilee-celebration-2024.html">Golden Jubilee</a></li>
+        <li><a href="/job-application.html">Vacancies</a></li>
+        <li><a href="https://portal.giuliopastore.sc.ug">Parent portal</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Talk to us</h2>
+      <address>
+        Christ the King Parish, Awuch Road<br>
+        Pandwong Division, Kitgum Municipality<br>
+        P.O. Box 416, Kitgum, Uganda
+      </address>
+      <ul class="contact-list">
+        <li>School <a href="tel:+256774232363">+256 774 232 363</a></li>
+        <li>Director <a href="tel:+256782848653">+256 782 848 653</a></li>
+        <li>Bursar <a href="tel:+256775948075">+256 775 948 075</a></li>
+        <li>Email <a href="mailto:admin@giuliopastore.sc.ug">admin@giuliopastore.sc.ug</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap site-footer__legal">
+    <p>&copy; <span data-year>2026</span> Giulio Pastore Pre-Primary &amp; Primary School. Website by Kawil Technologies Limited.</p>
+    <ul>
+      <li><a href="/privacy.html">Privacy</a></li>
+      <li><a href="/safeguarding.html">Child safeguarding</a></li>
+      <li><a href="https://www.facebook.com/giuliopastore.sc.ug">Facebook</a></li>
+      <li><a href="https://www.youtube.com/@GiulioPastorePrimarySchool">YouTube</a></li>
+    </ul>
+  </div>
+</footer>
+<nav class="thumb-bar" aria-label="Quick links">
+  <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="/admissions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l1-5L16 5l4 4L10 19zM14 7l4 4"/></svg>Apply</a>
+  <a href="/fees.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg>Fees</a>
+  <a href="tel:+256774232363"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 2a12 12 0 0 0 5 5L15.500 13.500l5 2V20a1 1 0 0 1-1 1A16 16 0 0 1 4 5z"/></svg>Call</a>
+  <a href="#site-footer" data-menu-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</a>
+</nav>
+<dialog class="menu-sheet" id="menu-sheet" aria-labelledby="menu-title">
+  <div class="menu-sheet__top">
+    <h2 id="menu-title">Menu</h2>
+    <button type="button" class="button button--quiet button--small" data-menu-close>Close</button>
+  </div>
+  <ul class="menu-sheet__main">
+    <li><a href="/about-us.html">About us</a></li>
+    <li><a href="/academic-program.html">Academics</a></li>
+    <li><a href="/admissions.html">Admissions</a></li>
+    <li><a href="/school-life.html">School life</a></li>
+    <li><a href="/school-news.html">School news</a></li>
+    <li><a href="/school-events.html">Events and term dates</a></li>
+    <li><a href="/school-gallery.html">Photo gallery</a></li>
+    <li><a href="/contact-us.html">Contact us</a></li>
+  </ul>
+  <ul class="menu-sheet__more">
+    <li><a href="https://portal.giuliopastore.sc.ug">Parent portal</a></li>
+    <li><a href="/circulars.html">Parent circulars</a></li>
+    <li><a href="/boarding.html">Boarding</a></li>
+    <li><a href="/school-staff.html">Staff and leadership</a></li>
+    <li><a href="/job-application.html">Vacancies</a></li>
+    <li><a href="https://wa.me/256774232363">WhatsApp the school</a></li>
+  </ul>
+  <button class="button menu-sheet__install" type="button" data-install hidden>Get the school app</button>
+</dialog>
+<aside class="install-card" data-install-card hidden aria-labelledby="install-title">
+  <img src="/assets/img/brand/badge-128.webp" alt="" width="128" height="128" loading="lazy">
+  <div>
+    <h2 class="h3" id="install-title">Get the school app</h2>
+    <p data-install-text>Open the school from your home screen and read saved pages without internet.</p>
+  </div>
+  <div class="actions">
+    <button class="button button--gold button--small" type="button" data-install-now>Install</button>
+    <button class="button button--quiet button--small" type="button" data-install-later>Not now</button>
+  </div>
+</aside>
+<aside class="install-card install-card--plain" data-count-card hidden aria-labelledby="count-title">
+  <h2 class="h3" id="count-title">May we count your visit?</h2>
+  <p>Google Analytics would tell us which pages help parents most. It does not tell us your name. <a href="/privacy.html">Read about privacy</a></p>
+  <div class="actions">
+    <button class="button button--quiet button--small" type="button" data-count="yes">Yes, count it</button>
+    <button class="button button--quiet button--small" type="button" data-count="no">No, thank you</button>
+  </div>
+</aside>
+<p class="status-bar" role="status" data-status hidden></p>
+<!-- footer:end -->
+</body>
+</html>

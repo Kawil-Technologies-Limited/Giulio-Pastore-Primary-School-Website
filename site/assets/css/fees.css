@@ -1,0 +1,64 @@
+/* Fees page. The calculator reads its amounts from the table and lists lower on the page */
+
+.fees-top { padding-bottom: 7rem; }
+.fees-top .page-hero__words { padding-bottom: 1rem; }
+.fees-top h1 { max-width: 12ch; }
+@media (min-width: 64rem) { .fees-top h1 { max-width: none; } }
+
+.tool { position: relative; margin-top: -7rem; }
+.tool__grid { display: grid; gap: 0; }
+@media (scripting: none) { .tool { display: none; } }
+.tool__choices { display: grid; gap: 1.5rem; align-content: start; padding: 1.5rem 1.1rem; border-radius: 1.25rem 1.25rem 0 0; background: #fff; box-shadow: 0 -0.5rem 2rem -1rem rgb(23 32 77 / 0.4); }
+.tool__classes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; width: 100%; }
+.tool__classes .topic span { padding-inline: 0; border-radius: 0.75rem; text-align: center; font: 800 1.35rem / 1.4 var(--display); }
+.tool__note { font-size: var(--step--1); color: var(--ink-soft); }
+
+/* The payment slip, torn along the bottom */
+.slip { position: relative; padding: 1.75rem 1.25rem 3rem; background: var(--royal-wash); }
+.slip::after { content: ""; position: absolute; inset: auto 0 0; height: 1rem; background: conic-gradient(from -45deg at 50% 100%, transparent 0 90deg, transparent 0) , linear-gradient(#fff, #fff); mask: conic-gradient(from -45deg at bottom, #000 90deg, transparent 0) 50% / 1.5rem 100%; }
+.slip__head { display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 2px dashed #9aa8dc; }
+.slip__head img { width: 3.5rem; }
+.slip__head strong { display: block; font: 800 1.9rem / 1 var(--display); }
+.slip__sums { margin: 0; }
+.slip__sums div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.slip__sums dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.slip__sums .slip__main { display: block; padding: 1.1rem 0; }
+.slip__main dt { font-weight: 700; }
+.slip__main dd { font: 800 clamp(3rem, 2.3rem + 3vw, 4.75rem) / 1 var(--display); color: var(--royal); }
+.slip__title { margin: 1.75rem 0 0.25rem; font-size: 1.75rem; }
+.slip .actions { margin-top: 1.5rem; }
+.slip [data-slip-boarding] { margin-top: 1rem; }
+@media (min-width: 64rem) {
+  .tool__grid { grid-template-columns: 1fr 1.1fr; gap: 0 3.5rem; align-items: start; }
+  .tool__choices { position: sticky; top: 6.5rem; padding: 2.25rem; border-radius: 1.25rem; box-shadow: 0 1.25rem 3rem -1.25rem rgb(23 32 77 / 0.45); }
+  .slip { padding: 2.25rem 2.5rem 3.5rem; box-shadow: 0 1.25rem 3rem -1.25rem rgb(23 32 77 / 0.45); }
+}
+
+.fees { margin-top: 2rem; }
+.fees td strong { display: block; }
+.fees :is(td, th):nth-child(n + 2) { text-align: right; font-variant-numeric: tabular-nums; }
+.fees td:nth-child(2) { font-weight: 700; }
+.fees .is-chosen { background: var(--royal-wash); }
+.fees tr td:first-child { padding-left: 0.75rem; }
+.fees tr td:last-child { padding-right: 0.75rem; }
+.fees tr th:last-child { padding-right: 0.75rem; }
+.fees__note { margin-top: 1rem; color: var(--ink-soft); }
+
+.pay, .bring { display: grid; gap: 1.75rem; }
+.pay__steps { display: grid; gap: 1rem; margin: 1.75rem 0; padding-left: 1.75rem; list-style: decimal; font-size: var(--step-1); line-height: 1.5; }
+.pay__steps li::marker { font-weight: 700; color: var(--royal); }
+.bring .lede { margin-top: 1rem; }
+.bring__more { margin-top: 1rem; }
+.need__parts { display: grid; gap: 1.25rem 2.5rem; padding-bottom: 1.5rem; }
+.need h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.need ul { padding-left: 1.2rem; }
+.need li::marker { color: var(--royal); }
+@media (min-width: 40rem) { .need__parts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .pay, .bring { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
+
+/* Printing keeps only the slip */
+@media print {
+  .site-header, .page-hero, .tool__choices, .slip .actions, .tool ~ section, .site-footer, .thumb-bar, .install-card, .status-bar { display: none !important; }
+  .tool { margin: 0; }
+  .slip { box-shadow: none; }
+}

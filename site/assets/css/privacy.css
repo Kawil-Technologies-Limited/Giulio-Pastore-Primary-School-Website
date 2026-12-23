@@ -1,0 +1,31 @@
+/* Privacy: choose a use and see what happens to the details, then empty the phone's pocket */
+
+.uses { margin-top: 2rem; }
+.uses__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+html:not(.js) .uses__tabs { display: none; }
+.uses__tabs button { min-height: 3.5rem; padding: 0.6rem 1rem; border: 0; border-radius: 0.9rem; background: var(--royal-wash); color: var(--royal-deep); font-weight: 700; line-height: 1.25; cursor: pointer; }
+.uses__tabs button:hover { background: var(--line); }
+.uses__tabs button[aria-selected="true"] { background: var(--gold); color: var(--ink); }
+.use { margin-top: 1.25rem; padding: 1.5rem; border-radius: 1.5rem; background: var(--royal-deep); color: #fff; }
+.use__name { margin-bottom: 1rem; }
+.use dl { display: grid; gap: 1.25rem; }
+.use dt { font: 800 1.35rem / 1.2 var(--display); }
+.use dd { margin: 0.25rem 0 0; }
+@media (min-width: 48rem) { .uses__tabs { grid-template-columns: repeat(4, 1fr); } .use { padding: 2.5rem; } .use dl { grid-template-columns: 1fr 1fr; gap: 2rem 3rem; } }
+
+.pocket { display: grid; gap: 2rem; }
+.pocket__bag { padding: 1.5rem; border: 3px dashed var(--royal); border-top-style: solid; border-radius: 0.5rem 0.5rem 3rem 3rem; background: #fff; }
+.pocket__list[hidden] { display: none; }
+.pocket__list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.pocket__list li > span { display: grid; grid-template-columns: 2.5rem 1fr; align-items: center; }
+.pocket__list strong { font: 800 1.75rem / 1 var(--display); color: var(--royal); }
+.pocket__list button { flex: none; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 0.5rem; background: var(--royal-wash); color: var(--royal-deep); font-weight: 700; cursor: pointer; }
+.pocket__list button:hover { background: var(--line); }
+.pocket__list button:disabled { visibility: hidden; }
+.pocket__list label { flex: 1; padding-block: 0.75rem; cursor: pointer; }
+.pocket__list input { appearance: none; flex: none; position: relative; width: 3.5rem; height: 2rem; border-radius: 1rem; background: #68739f; cursor: pointer; }
+.pocket__list input::after { content: ""; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff; transition: translate 0.2s; }
+.pocket__list input:checked { background: var(--royal); }
+.pocket__list input:checked::after { translate: 1.5rem; }
+.pocket__said { min-height: 1.65em; margin: 1rem 0 0.5rem; text-align: center; font-weight: 700; }
+@media (min-width: 64rem) { .pocket { grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; } .pocket__bag { padding: 2.25rem 2.75rem; } }

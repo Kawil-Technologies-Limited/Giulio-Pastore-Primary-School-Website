@@ -1,0 +1,53 @@
+/* Vacancies: one empty chair for each post. The chosen chair turns gold */
+
+[data-vacancies="open"] .when-closed, [data-vacancies="closed"] .when-open, html:not([data-vacancies]) .when-closed { display: none; }
+
+.chair { overflow: visible; }
+.chair path, .closed__chairs path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.chair .chair__back, .chair .chair__seat, .closed__chairs .chair__back, .closed__chairs .chair__seat { fill: var(--royal); }
+.chair__legs { stroke: var(--royal-deep); stroke-width: 7; }
+.chair__slots { stroke: #fff; stroke-width: 4; opacity: 0.7; }
+
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-width: 0; margin-top: 2.25rem; padding: 0; border: 0; }
+.role { position: relative; display: grid; cursor: pointer; }
+.role input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.role__box { display: grid; align-content: start; justify-items: center; padding: 1.5rem 0.75rem 1.25rem; border-radius: 1.5rem; background: var(--royal-wash); text-align: center; line-height: 1.4; }
+.role__box > span:not(.role__chairs) { color: var(--ink-soft); }
+.role__chairs { display: flex; justify-content: center; gap: 0.25rem; margin-bottom: 1rem; width: 100%; }
+.role__chairs .chair { flex: 0 1 4.25rem; width: 4.25rem; min-width: 0; }
+.role strong { font: 800 1.35rem / 1.1 var(--display); }
+.role input:hover + .role__box { background: var(--line); }
+.role input:checked + .role__box { background: var(--royal-deep); color: #fff; }
+.role input:checked + .role__box > span { color: #fff; }
+.role input:checked + .role__box :is(.chair__back, .chair__seat) { fill: var(--gold); }
+.role input:checked + .role__box .chair__legs { stroke: #fff; }
+.role input:checked + .role__box .chair__slots { stroke: var(--royal-deep); }
+.role input:focus-visible + .role__box { outline: 3px solid var(--royal); outline-offset: 3px; }
+@media (min-width: 64rem) { .roles { grid-template-columns: 1fr 1fr 1.3fr 1fr; gap: 1.5rem; } .role__box { padding: 2.25rem 1rem 1.75rem; } .role__chairs { gap: 1rem; } .role__chairs .chair { flex-basis: 6.75rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .role input:checked + .role__box .chair { animation: pull-out 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  @keyframes pull-out { 40% { transform: translateY(-10px) rotate(-5deg); } }
+}
+
+.job { display: grid; gap: 2.5rem; }
+.job__help { display: grid; align-content: start; }
+.job__help h3 { margin-top: 1.75rem; }
+.job__help address { margin-top: 0.75rem; padding-left: 1rem; border-left: 4px solid var(--sky); }
+.job .form h3 { margin-top: 1.25rem; font-size: var(--step-2); }
+.job .form h3:first-of-type { margin-top: 0; }
+@media (min-width: 64rem) { .job { grid-template-columns: 1fr 1.35fr; gap: 5rem; align-items: start; } .job__help { position: sticky; top: 6.5rem; } }
+
+.upload input { padding: 0.55rem; border-style: dashed; cursor: pointer; }
+.upload input::file-selector-button { min-height: 2.5rem; margin-right: 0.9rem; padding: 0 1rem; border: 0; border-radius: 0.4rem; background: var(--royal-wash); color: var(--royal-deep); font: 700 1rem var(--body); cursor: pointer; }
+.upload.is-ready input { border-style: solid; border-color: var(--royal); }
+.bag meter { width: 100%; height: 1rem; }
+.bag [data-size-text] { font-size: var(--step--1); }
+.receipt { padding: 1.5rem; border: 2px dashed var(--royal); border-radius: 1rem; text-align: center; }
+.receipt[hidden] { display: none; }
+.receipt strong { display: block; font: 800 var(--step-2) / 1.3 var(--display); letter-spacing: 0.04em; color: var(--royal-deep); }
+
+.closed { display: grid; gap: 2.5rem; }
+.closed__chairs { width: 100%; }
+.closed__chairs .chair__back, .closed__chairs .chair__seat { fill: #8fa2e2; }
+.closed__floor { stroke: var(--line); stroke-width: 6; }
+@media (min-width: 64rem) { .closed { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; } }

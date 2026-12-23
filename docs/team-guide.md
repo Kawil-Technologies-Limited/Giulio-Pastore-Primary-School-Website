@@ -120,7 +120,6 @@ Prefer buttons to commands? In VSCode, the **Source Control** icon has Commit an
 site/                 The public website. Only this folder is published
   index.html          Home page
   about-us.html       One file per page
-  news/               One file per news story
   assets/css/         Colours, fonts and layout
   assets/js/          Interactive behaviour
   assets/vendor/      Libraries. Do not edit

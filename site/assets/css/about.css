@@ -1,0 +1,76 @@
+/* About us page. Shared parts, such as the page title and portraits, are in main.css */
+
+.facts-band { padding-top: clamp(2rem, 5vw, 4rem); }
+.facts-band__note { max-width: 44rem; margin-top: 2rem; color: var(--ink-soft); }
+
+/* Our story: the sun turns to each year as you scroll */
+.story__grid { display: grid; gap: 1.5rem; }
+.dial { display: none; }
+.dial > * { grid-area: 1 / 1; }
+.dial svg { width: 100%; fill: var(--gold); }
+.dial span { font: 800 6.5rem / 1 var(--display); font-variant-numeric: tabular-nums; }
+.dial__rays { transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.story__list { padding: 0; list-style: none; }
+.story__list li { position: relative; margin-left: 0.6rem; padding: 0 0 2.75rem 1.75rem; border-left: 4px solid var(--sky); }
+.story__list li::before { content: ""; position: absolute; left: -0.875rem; top: 0.3rem; width: 1.5rem; height: 1.5rem; border: 4px solid var(--sky); border-radius: 50%; background: #fff; transition: background-color 0.3s, scale 0.3s; }
+.story__list .is-now::before { background: var(--gold); border-color: var(--gold); scale: 1.35; }
+.story__list li:last-child { padding-bottom: 0; }
+.story__list h3 { font-size: var(--step-2); max-width: 16ch; }
+.story__year { display: block; color: var(--royal); font-size: 1.35em; line-height: 0.95; }
+.story__list p { max-width: 36rem; margin-top: 0.6rem; }
+@media (min-width: 64rem) {
+  .story__grid { grid-template-columns: 1fr 1fr; gap: 6rem; }
+  .story__side { position: sticky; top: 7rem; align-self: start; }
+  .dial { display: grid; place-items: center; width: min(24rem, 52vh); margin-top: 1.5rem; }
+  .story__list { padding-top: 0.5rem; }
+  .story__list li { padding: 0 0 5.5rem 3rem; }
+}
+
+.mission__grid { display: grid; gap: 3rem 5rem; }
+.mission .lede { margin-top: 1rem; }
+.motto { margin-top: clamp(3rem, 8vw, 6rem); display: grid; gap: 1.5rem; align-items: center; }
+.motto img { width: 100%; border-radius: 1.25rem; }
+.motto strong { display: block; margin-bottom: 0.75rem; font: 800 clamp(3rem, 2rem + 4vw, 6rem) / 0.88 var(--display); color: var(--royal); }
+@media (min-width: 48rem) { .mission__grid { grid-template-columns: 1fr 1fr; } .motto { grid-template-columns: 1.4fr 1fr; gap: 4rem; } }
+
+/* Values: five rays around the badge */
+.values { background: linear-gradient(var(--royal-deep), var(--ink)); color: #fff; overflow: clip; }
+.values__head h2 { max-width: 14ch; }
+.values__head .lede { max-width: 32rem; margin-top: 1rem; }
+.values__grid { display: grid; gap: 2rem; margin-top: 2.5rem; align-items: center; }
+.fan { display: none; position: relative; width: min(100%, 38rem); aspect-ratio: 2 / 1.32; margin-inline: auto; }
+.js .fan { display: block; }
+.fan__badge { position: absolute; left: 50%; bottom: 0; width: 33%; translate: -50% 0; }
+.ray {
+  position: absolute; left: 50%; bottom: 22%; width: 27%; height: 78%; margin-left: -13.5%; padding: 0; border: 0;
+  background: #a9b8ee; color: var(--ink); cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 62% 62%, 38% 62%);
+  transform-origin: 50% 100%; transform: rotate(var(--turn)); transition: background-color 0.25s, transform 0.25s;
+}
+.ray span { position: absolute; left: 0; right: 0; top: 13%; font: 800 clamp(0.875rem, 3.5vw, 1.5rem) / 1 var(--display); text-align: center; }
+.ray--1 { --turn: -76deg; } .ray--2 { --turn: -38deg; } .ray--3 { --turn: 0deg; } .ray--4 { --turn: 38deg; } .ray--5 { --turn: 76deg; }
+.ray--4 span { font-size: clamp(0.8rem, 2.8vw, 1.2rem); }
+.ray:hover { background: #cfd8f8; }
+.ray[aria-selected="true"] { background: var(--gold); transform: rotate(var(--turn)) scale(1.07); }
+.ray:focus-visible { outline: none; background: #fff; }
+.value + .value { margin-top: 2.5rem; }
+.js .value + .value { margin-top: 0; }
+.value h3 { font-size: var(--step-3); color: var(--gold); }
+.value p { margin-top: 0.9rem; font-size: var(--step-1); line-height: 1.5; }
+.value .value__verse { font-size: var(--step-0); color: #d5dcf6; }
+.value cite { display: block; font-style: normal; font-weight: 700; }
+@media (min-width: 64rem) {
+  .values .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem 4rem; align-items: center; }
+  .values__grid { display: contents; }
+  .fan { grid-area: 1 / 1 / 3 / 2; }
+  .values__head, .values__panels { grid-column: 2; }
+  .values__panels { min-height: 21rem; }
+}
+
+.teaching__grid { display: grid; gap: 2.5rem; align-items: center; }
+.teaching__grid > img { width: 100%; border-radius: 1.25rem; object-fit: cover; }
+.teaching .lede { margin-top: 1rem; }
+.ways { display: grid; gap: 1.5rem 2rem; margin: 2rem 0; }
+.ways p { margin-top: 0.35rem; color: var(--ink-soft); }
+@media (min-width: 40rem) { .ways { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .teaching__grid { grid-template-columns: 1fr 1.15fr; gap: 5rem; } .teaching__grid > img { height: 100%; } }

@@ -1,0 +1,23 @@
+/* Staff page */
+
+.finder { display: grid; gap: 1.25rem; margin-bottom: 1rem; }
+.finder[hidden] { display: none; }
+.finder .field { max-width: 32rem; }
+.finder input[type="search"] { min-height: 3.75rem; font-size: 1.15rem; }
+.finder__count { color: var(--ink-soft); }
+.team { padding-top: 3rem; }
+.team[hidden] { display: none; }
+.team__about { margin-top: 0.75rem; max-width: 36rem; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; margin-top: 1.75rem; }
+.person[hidden] { display: none; }
+.person img { width: 100%; border-radius: 1.25rem; background: #fff; }
+.person h3 { margin-top: 0.75rem; font-size: 1.4rem; }
+.person p { margin-top: 0.15rem; font-size: var(--step--1); line-height: 1.4; color: var(--ink-soft); }
+@media (min-width: 40rem) { .people { grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; } }
+@media (min-width: 64rem) { .people { grid-template-columns: repeat(5, 1fr); } .finder { grid-template-columns: 1fr auto; align-items: end; } .finder__count { grid-column: 1 / -1; } }
+
+.whom { display: grid; gap: 2rem; }
+.whom .lede { margin-top: 1rem; }
+@media (max-width: 39.99rem) { .whom .facts div { display: block; } }
+@media (min-width: 40rem) { .whom .facts dd { text-align: right; } }
+@media (min-width: 64rem) { .whom { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }

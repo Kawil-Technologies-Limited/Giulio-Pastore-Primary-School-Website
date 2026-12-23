@@ -1,0 +1,8 @@
+/* Used only by style-guide.html */
+.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.swatch { display: grid; padding: 4rem 1rem 1rem; }
+.swatch--royal { background: var(--royal); color: #fff; }
+.swatch--sky { background: var(--sky); }
+.swatch--red { background: var(--red); color: #fff; font-weight: 700; font-size: 1.2rem; }
+.swatch--gold { background: var(--gold); }
+@media (min-width: 48rem) { .swatches { grid-template-columns: repeat(4, 1fr); } }

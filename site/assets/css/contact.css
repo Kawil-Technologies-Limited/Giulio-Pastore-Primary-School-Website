@@ -1,0 +1,77 @@
+/* Contact us page. Shared parts, such as the page title and form fields, are in main.css */
+
+/* Four ways to reach the school */
+.reach__ways { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.75rem; }
+.reach__ways a { display: grid; grid-template-columns: auto 1fr; gap: 0 0.75rem; align-items: center; height: 100%; padding: 0.9rem; border-radius: 1rem; background: #fff; color: var(--ink); text-decoration: none; transition: transform 0.2s; }
+.reach__ways svg { grid-row: 1 / 3; width: 2rem; fill: none; stroke: var(--royal); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.reach__ways strong { font: 800 1.5rem / 1.1 var(--display); }
+.reach__ways span { font-size: 0.875rem; line-height: 1.35; color: var(--ink-soft); }
+.reach__ways a:hover { transform: translateY(-3px); }
+.reach :focus-visible { outline-color: var(--gold); }
+.reach .page-hero__photo img { object-position: 50% 45%; }
+@media (max-width: 39.99rem) { .reach__ways a { grid-template-columns: 1fr; } .reach__ways svg { grid-row: auto; margin-bottom: 0.4rem; } }
+@media (min-width: 64rem) { .reach__ways { grid-template-columns: repeat(4, 1fr); } .reach__ways a { padding: 1.25rem; } }
+
+/* The message form. The exercise-book page and topic buttons are in main.css */
+.write { overflow: clip; }
+.write__grid { display: grid; gap: 2rem; }
+.write__words .lede { margin-top: 1rem; max-width: 32rem; }
+.plane { display: none; position: relative; z-index: 3; width: 16rem; margin-top: 3rem; overflow: visible; pointer-events: none; }
+.plane path { stroke: #8fa2e2; stroke-width: 1.5; stroke-linejoin: round; }
+.plane__far { fill: #fff; }
+.plane__fold { fill: #8fa2e2; }
+.plane__near { fill: #d5dcf6; }
+.topic-help { padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--royal-wash); }
+@media (min-width: 64rem) {
+  .write__grid { grid-template-columns: 1fr 1.25fr; gap: 5rem; }
+  .write__words { position: sticky; z-index: 2; top: 8rem; align-self: start; }
+  .plane { display: block; }
+}
+/* On phones the plane appears only for its flight */
+.plane.is-flying { display: block; }
+@media (max-width: 63.99rem) { .plane.is-flying { position: fixed; left: 8%; bottom: 25%; width: 9rem; margin: 0; } }
+
+/* People */
+.people__list { margin-top: 2rem; border-top: 3px solid var(--royal); }
+.people__list li { display: grid; gap: 0.75rem 3rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.people__list h3 { font-size: 1.75rem; }
+.people__list div p { margin-top: 0.35rem; color: var(--ink-soft); }
+.people__ways { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.people__ways a { padding-block: 0.55rem; font-weight: 700; overflow-wrap: anywhere; }
+@media (min-width: 64rem) {
+  .people__list li { grid-template-columns: 1fr 1.1fr; align-items: center; }
+  .people__ways a { font-size: 1.2rem; }
+}
+
+/* Office hours, drawn from 6 in the morning to 6 in the evening */
+.hours__grid { display: grid; gap: 2.5rem; }
+.hours__note { margin-top: 1rem; color: var(--ink-soft); max-width: 32rem; }
+.section .hours__grid .lede { margin-top: 1rem; }
+.hours { display: grid; gap: 0.35rem; }
+.hours li { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; align-items: center; padding: 0.6rem 0.9rem; border-radius: 0.75rem; }
+.hours__track { position: relative; grid-row: 2; grid-column: 1 / -1; height: 0.8rem; border-radius: 1rem; background: #c3dcef; }
+.hours__open { position: absolute; inset: 0 8.33% 0 12.5%; border-radius: 1rem; background: var(--royal); }
+[data-day="Saturday"] .hours__open { inset: 0 41.67% 0 25%; }
+.hours__text { font-variant-numeric: tabular-nums; }
+.hours .is-today { background: #fff; box-shadow: 0 0.75rem 2rem -1rem rgb(23 32 77 / 0.35); }
+.hours__sun { position: absolute; top: 50%; left: var(--now); width: 1.5rem; height: 1.5rem; translate: -50% -50%; border: 3px solid var(--ink); border-radius: 50%; background: var(--gold); }
+@media (min-width: 40rem) { .hours li { grid-template-columns: 6.5rem 1fr 11.5rem; } .hours__track { grid-row: auto; grid-column: auto; height: 1.1rem; } .hours__text { text-align: right; } }
+@media (min-width: 64rem) { .hours__grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
+
+/* The way to the school */
+.find__grid { display: grid; gap: 2.5rem; align-items: center; }
+.find__words > * + * { margin-top: 1rem; }
+.find__words .actions { margin-top: 1.75rem; }
+.find__map svg { width: 100%; max-width: 34rem; margin-inline: auto; }
+.find__map iframe { display: block; width: 100%; height: min(34rem, 70vh); border: 0; border-radius: 1.25rem; background: var(--sky-wash); }
+.find__note { margin-top: 0.5rem; text-align: center; font-size: var(--step--1); color: var(--ink-soft); }
+.map__land { fill: var(--sky-wash); }
+.map__walk { fill: none; stroke: var(--royal); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 10; }
+.map__place { fill: #fff; stroke: var(--royal-deep); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.map__line { fill: none; }
+.map__school path { fill: var(--royal); stroke: #fff; stroke-width: 5; }
+.map__school text { fill: #fff; font: 800 23px var(--display); text-anchor: middle; }
+.map__names, .map__north text { fill: var(--ink); font: 700 15px var(--body); text-anchor: middle; }
+.map__north path { fill: var(--red); }
+.map__north text { font-size: 13px; }
+@media (min-width: 64rem) { .find__grid { grid-template-columns: 1fr 1.15fr; gap: 5rem; } }
