@@ -1,0 +1,49 @@
+/* Parent circulars: the newest letter comes out of its envelope */
+
+.page-hero--letters { padding-bottom: clamp(9rem, 22vw, 13rem); }
+.post { margin-bottom: var(--section); overflow: clip; }
+.letter { position: relative; max-width: 46rem; margin: calc(-1 * clamp(7rem, 18vw, 10rem)) auto 0; }
+.letter__paper { position: relative; z-index: 1; width: calc(100% - clamp(1.5rem, 6vw, 5rem)); margin-inline: auto; padding: clamp(1.4rem, 5vw, 3.5rem) clamp(1.1rem, 5vw, 3.5rem) 6rem; background: #fff; box-shadow: 0 0 2.5rem rgb(23 32 77 / 0.22); }
+.letter__head { display: grid; grid-template-columns: 4rem 1fr; gap: 0.25rem 1rem; align-items: center; padding-bottom: 1.1rem; margin-bottom: 1.5rem; border-bottom: 3px double var(--royal); }
+.letter__head img { width: 4rem; }
+.letter__head strong { display: block; font: 800 1.25rem / 1.05 var(--display); color: var(--royal-deep); }
+.letter__head p, .letter__head time { font-size: var(--step--1); color: var(--ink-soft); }
+.letter__head time { grid-column: 2; }
+.letter h2 { margin-bottom: 1.25rem; font-size: var(--step-2); }
+.letter ol { display: grid; gap: 1.25rem; margin-top: 1.25rem; padding-left: 1.4rem; }
+.letter ol > li::marker { font: 800 1.3rem var(--display); color: var(--royal); }
+.letter li h3 { font-size: 1.3rem; }
+.letter li p { margin-top: 0.25rem; }
+.letter__classes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.letter__classes a { display: grid; place-items: center; min-width: 3rem; min-height: 2.75rem; padding: 0 0.9rem; border-radius: 0.5rem; background: var(--royal-wash); color: var(--royal-deep); font-weight: 700; text-decoration: none; }
+.letter__classes a:hover { background: var(--line); }
+.letter footer { margin-top: 2rem; }
+.letter__sign { font: 800 1.6rem / 1.1 var(--display); color: var(--royal-deep); }
+
+/* The envelope: the flap is behind the letter, the pocket is in front */
+.letter__flap { position: absolute; left: 0; right: 0; height: clamp(5rem, 20vw, 11rem); background: #8fa2e2; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.letter__pocket { position: relative; z-index: 2; display: grid; align-content: end; justify-items: center; gap: 1rem; height: 18rem; margin-top: -3rem; padding: 0 1rem 1.75rem; background: var(--royal); color: #fff; clip-path: polygon(0 0, 50% 7rem, 100% 0, 100% 100%, 0 100%); }
+.letter__pocket::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgb(23 32 77 / 0.35)); }
+.letter__pocket > * { position: relative; }
+.letter__pocket p { font: 800 1.6rem / 1 var(--display); }
+.letter__pocket .actions { justify-content: center; }
+.letter__pocket .button--outline { color: #fff; }
+.letter__pocket .button--outline:hover { background: var(--royal-deep); }
+.letter__flap { bottom: calc(18rem - 1px); }
+@media (max-width: 40rem) { .letter__pocket { clip-path: polygon(0 0, 50% 5rem, 100% 0, 100% 100%, 0 100%); } }
+@media (max-width: 24rem) { .letter__pocket { height: 21rem; } .letter__flap { bottom: calc(21rem - 1px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .letter__paper { animation: slide-out 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  @keyframes slide-out { from { transform: translateY(9rem); } }
+}
+
+.shelf a { display: block; padding: 1.1rem 0; border-top: 1px solid #a9c8e2; text-decoration: none; }
+.shelf li:last-child a { border-bottom: 1px solid #a9c8e2; }
+.shelf strong { display: block; font: 800 var(--step-1) / 1.1 var(--display); text-decoration: underline; text-underline-offset: 0.2em; }
+.shelf span { color: var(--ink-soft); }
+
+@media print {
+  .site-header, .page-hero, .letter__pocket, .letter__flap, #all, .invite, .site-footer, .thumb-bar, .install-card, .status-bar { display: none; }
+  .letter { max-width: none; margin: 0; }
+  .letter__paper { width: 100%; box-shadow: none; }
+}

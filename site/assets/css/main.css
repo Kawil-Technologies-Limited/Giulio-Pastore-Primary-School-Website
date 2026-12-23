@@ -108,6 +108,7 @@
   .section__intro { max-width: 40rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
   .section__intro p { margin-top: 0.75rem; color: var(--ink-soft); }
   h1 + .lede { margin-top: 1rem; }
+  h2 + .lede { margin-top: 0.75rem; }
   .lede { font-size: var(--step-1); line-height: 1.5; }
   .stack > * + * { margin-top: 1rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; }

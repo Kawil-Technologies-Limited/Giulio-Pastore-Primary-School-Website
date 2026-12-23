@@ -5,9 +5,7 @@ import { pages, applyPartials, site } from './lib.mjs';
 
 // Pages planned for a later phase. Remove a name when its page is built.
 const planned = new Set([
-  'circulars',
-  'golden-jubilee-celebration-2024', 'job-application', 'privacy', 'safeguarding', 'school-events',
-  'school-gallery', 'school-news',
+  'golden-jubilee-celebration-2024', 'job-application', 'privacy', 'safeguarding', 'school-gallery',
 ]);
 
 const problems = [];
@@ -35,6 +33,26 @@ for (const file of pages()) {
     if (planned.has(target.slice(1).replace(/\.html$/, ''))) continue;
     if (!existsSync(join(site, target))) report(`broken link: ${url}`);
   }
+}
+
+// News stories and events, which the team adds by hand
+const isDate = (text) => !Number.isNaN(Date.parse(`${text}T00:00:00Z`)) && new Date(`${text}T00:00:00Z`).toISOString().startsWith(text);
+const read = (name) => readFileSync(join(site, name), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+let newer = '9999';
+for (const [story, id] of read('school-news.html').matchAll(/<article class="story" id="([^"]*)">[\s\S]*?<\/article>/g)) {
+  const report = (text) => problems.push(`school-news.html, story "${id}": ${text}`);
+  const date = story.match(/<time datetime="([^"]*)"/)?.[1] ?? '';
+  if (!/^[a-z0-9-]+$/.test(id)) report('the id may only have small letters, numbers and hyphens');
+  if (!isDate(date)) report('the date must look like 2027-02-15');
+  if (date > newer) report('is newer than the story above it. Put the newest story first');
+  newer = date;
+  for (const part of ['<h2>', 'class="story__short"', '<summary>', '</details>']) if (!story.includes(part)) report(`the part ${part} is missing`);
+}
+for (const [item, from, , to] of read('school-events.html').matchAll(/<li class="event" data-from="([^"]*)"( data-to="([^"]*)")?[\s\S]*?<\/li>/g)) {
+  const report = (text) => problems.push(`school-events.html, event "${item.match(/<h3>(.*?)<\/h3>/)?.[1]}": ${text}`);
+  if (!isDate(from) || (to && !isDate(to))) report('dates must look like 2027-02-15');
+  else if (to && to < from) report('ends before it starts');
+  if (!item.includes(`datetime="${from}"`)) report('data-from and datetime must be the same date');
 }
 
 // A fee shown anywhere must match the fees page
