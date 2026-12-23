@@ -37,7 +37,8 @@ Keep `data-app-form` off the Netlify version. It needs a small change to `outbox
 
 ## Good to know
 
-- Getform is now called Forminit. Its free plan allows [one form](https://forminit.com/pricing/). The contact form uses it, so the job form needs a paid plan or Netlify Forms.
+- Getform is now called Forminit. Its free plan allows [one form](https://forminit.com/pricing/), 250 messages a month and 100 MB of files in total. So Contact, Admissions and Vacancies share one address. The `subject` field shows which page a message came from.
+- Job applications carry files. With files of up to 7.5 MB each time, 100 MB can fill after about 13 applications. Download the files and delete old messages often, or use a paid plan or Netlify Forms while posts are open.
 - Old getform.io addresses [keep working](https://forminit.com/blog/getform-is-now-forminit/). A new Forminit form needs [different field names](https://forminit.com/docs/form-blocks/), so do not swap the address for a new one without renaming the fields.
 - If the form has a list of authorised domains in Forminit, add the address of the new Netlify site, or messages will be refused.
 - Before launch, send one real message from the published site and check that it arrives. So far, sending has been tested only with a practice server.

@@ -253,6 +253,9 @@
   .topic input:focus-visible + span { outline: 3px solid var(--royal); outline-offset: 3px; }
   @media (min-width: 40rem) { .exercise-page { padding: 3rem 3rem 3rem 5rem; } .exercise-page::before { left: 3.25rem; } }
 
+  /* Words under a photo in the full-screen viewer (assets/js/photos.js) */
+  .pswp__caption { position: absolute; inset: auto 0 0; padding: 1rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom)); background: rgb(23 32 77 / 0.85); color: #fff; text-align: center; }
+
   /* Lists to tick. The ticks stay on the visitor's phone (assets/js/lists.js) */
   .checklist { display: grid; }
   .checklist label { display: grid; grid-template-columns: 1.75rem 1fr; gap: 0.9rem; align-items: start; padding: 0.7rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }

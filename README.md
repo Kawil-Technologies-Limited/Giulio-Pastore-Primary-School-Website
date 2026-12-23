@@ -45,5 +45,7 @@ It finds broken links, missing photo descriptions and pages with an old header. 
 - [Add a news story](docs/news.md)
 - [Change events and term dates](docs/events.md)
 - [Add a parent circular](docs/circulars.md)
+- [Add photos to the gallery](docs/gallery.md)
+- [Open and close vacancies](docs/vacancies.md)
 - [The school app and offline mode](docs/school-app.md)
 - [Temporary images to replace](docs/image-list.md)

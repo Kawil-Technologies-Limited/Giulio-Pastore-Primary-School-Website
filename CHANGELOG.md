@@ -2,6 +2,12 @@
 
 Version numbers read 3, then the phase, then the step. Newest first.
 
+## 3.5 Photos and vacancies (in review)
+
+- 3.5.3 Vacancies: one chair for each post, an application form with files, and a closed view that starts by itself
+- 3.5.2 Golden Jubilee: a cake with fifty candles, the day hour by hour, messages, guests and the film
+- 3.5.1 Photo gallery: 55 photos in six albums, with buttons or two fingers to change their size
+
 ## 3.4 News and calendar (in review)
 
 - 3.4.4 Parent circulars: the newest letter in an envelope, with the PDF and a list for older letters

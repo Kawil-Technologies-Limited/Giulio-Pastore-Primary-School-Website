@@ -1,0 +1,35 @@
+/* Photo gallery: albums that zoom in and out like the photo app on a phone */
+
+.albums { --cols: 3; padding-bottom: var(--section); }
+.albums[data-zoom="0"] { --cols: 1; }
+.albums[data-zoom="1"] { --cols: 2; }
+.albums[data-zoom="3"] { --cols: 5; }
+@media (min-width: 64rem) {
+  .albums { --cols: 5; }
+  .albums[data-zoom="0"] { --cols: 2; }
+  .albums[data-zoom="1"] { --cols: 3; }
+  .albums[data-zoom="3"] { --cols: 8; }
+}
+
+.album-bar { position: sticky; top: 4.3rem; z-index: 5; display: flex; align-items: center; background: #fff; border-bottom: 1px solid var(--line); }
+.album-bar nav { display: flex; gap: 0.5rem; flex: 1; min-width: 0; padding: 0.75rem var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.album-bar a { flex: none; padding: 0.5rem 1.1rem; border-radius: 2rem; background: var(--royal-wash); color: var(--royal-deep); font-weight: 700; text-decoration: none; }
+.album-bar a[aria-current] { background: var(--royal); color: #fff; }
+.album-bar__size { display: flex; flex: none; padding: 0 0.75rem; border-left: 1px solid var(--line); }
+.album-bar__size button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 0.5rem; background: none; color: var(--royal-deep); cursor: pointer; }
+.album-bar__size button:hover:not(:disabled) { background: var(--royal-wash); }
+.album-bar__size button:disabled { opacity: 0.35; cursor: default; }
+.album-bar__size svg { width: 1.4rem; fill: currentColor; }
+@media (min-width: 64rem) { .album-bar { top: 4.5rem; } .album-bar nav { justify-content: center; } }
+@media (display-mode: standalone) { .album-bar { top: calc(4.3rem + env(safe-area-inset-top)); } }
+
+.album { padding-top: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 4rem; }
+.album h2 { font-size: var(--step-2); }
+.album p { margin-top: 0.4rem; color: var(--ink-soft); }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 0.4rem; margin-top: 1.25rem; }
+@media (max-width: 39.99rem) { .grid { margin-inline: calc(-1 * var(--gutter) + 0.4rem); } }
+.grid a { display: block; overflow: hidden; border-radius: 0.6rem; background: var(--sky-wash); }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: scale 0.4s; }
+.grid a:hover img { scale: 1.05; }
+.grid a:focus-visible { outline-offset: -3px; }
+.albums[data-zoom="0"] .grid img { aspect-ratio: 3 / 2; }
