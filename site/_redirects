@@ -1,0 +1,13 @@
+# Old addresses forward to their new pages. Netlify reads this file.
+/About-Us.html                          /about-us                          301
+/Academic-program.html                  /academic-program                  301
+/Contact-Us.html                        /contact-us                        301
+/School-Events.html                     /school-events                     301
+/School-Gallery.html                    /school-gallery                    301
+/School-News.html                       /school-news                       301
+/Golden-Jubilee-Celebration-2024.html   /golden-jubilee-celebration-2024   301
+/End_of_term_parent_circular.html       /circulars                         301
+/end_of_term_parent_circular            /circulars                         301
+/testimonial.html                       /about-us                          301
+/testimonial                            /about-us                          301
+/staff_registration.html                https://portal.giuliopastore.sc.ug 301
