@@ -1,37 +1,30 @@
-# Temporary images to replace
+# Photos: what is real, and what to replace
 
-Remove a row when its image has been replaced (step 3.7.1).
+No page uses a temporary picture or a picture from the version 2 website any more (step 3.7.1). `npm run check:launch` warns if one comes back.
 
-| Page | Temporary image | Replace with |
+The photos are real, but they are compressed copies from version 2. Better originals will look sharper on computers. To replace one, save the new photo under the same name and size. Then raise `VERSION` in `site/service-worker.js`, so phones fetch it again.
+
+## Photos the school should take
+
+| Photo | For | Size |
 | --- | --- | --- |
-| `style-guide.html` | Live site `header/event_header.jpg` | Study tour photo, 1200 px |
-| `style-guide.html` | placehold.co "Debate team" | Debate champions photo, 1200 px |
-| `style-guide.html` | placehold.co "Charity visit" | Hearts in Action photo, 1200 px |
+| The dormitory, clean and ready, with no children in it | `boarding.html` | 1200 px wide |
+| Lunch being served | `school-life.html` | 1200 px and 480 px wide |
+| A nursery lesson and a primary lesson | `academic-program.html` | 1200 px wide |
 
-## Photos for phases 3.2 and 3.3
+## Photos to replace with better originals
 
-The photos in `img/admissions`, `img/academics`, `img/life` and `img/staff` are small copies from the version 2 website. Photos in `img/life` come in two sizes. Replace both, such as `sport-1.webp` (1200 px) and `sport-1-480.webp`.
+| Photos | Why |
+| --- | --- |
+| Sports photos in `img/home`, `img/life` and `img/gallery/sport` | Many carry the FIMMBO Digital Studio mark |
+| Some tour photos in `img/life` and `img/gallery/tours` | The school badge is printed on them |
+| `img/news/hearts-in-action` | Only 900 px wide |
+| `img/contact/parents.webp` and `parents-720.webp` | Only 992 px wide |
 
-There is no photo of the dormitory or of lunch yet. Please take both.
+## Sizes to keep
 
-## News photos
-
-Each story has its own folder in `img/news`. The photos are copies from version 2. `hearts-in-action` photos are only 900 px wide, so send larger originals if the school has them.
-
-## Gallery and jubilee photos
-
-The photos in `img/gallery` and `img/jubilee` are copies from version 2, in two sizes. See [gallery.md](gallery.md) to replace them. Many sports photos carry a studio mark, and some tour photos carry the school badge. Use the originals without marks if you have them.
-
-## Contact photo
-
-`img/contact/parents.webp` (992 px) and `parents-720.webp` come from the version 2 "parent clinic" photo. A larger original, 1600 px or wider, will look sharper on computers.
-
-## Homepage photos
-
-The photos in `site/assets/img/home/` are small copies of photos on the version 2 website. To use a better photo, save it under the same name and size.
-
-- `learners`, `team` and `javelin` have no background, so the drawing shows behind the pupils
-- `learners-560` and `team-640` are smaller copies for phones. Replace both sizes together
-- Several sports photos carry the FIMMBO Digital Studio mark. Use originals without the mark if the school has them
-
-Term dates for 2027 come from press reports of the Ministry calendar. The school should confirm them.
+- `home/learners`, `home/team` and `home/javelin` have no background, so the drawing shows behind the pupils. `learners-560` and `team-640` are smaller copies for phones. Replace both sizes together.
+- `life`, `gallery` and `jubilee` photos come in two sizes, such as `sport-1.webp` (1200 px) and `sport-1-480.webp`. See [gallery.md](gallery.md).
+- `staff` portraits are square, 400 px or more.
+- `share` holds one picture for each page, 1200 × 630 px. WhatsApp and Facebook show it when someone shares a link.
+- `app` holds the pictures in the install window. See [school-app.md](school-app.md).

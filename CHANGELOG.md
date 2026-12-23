@@ -2,6 +2,12 @@
 
 Version numbers read 3, then the phase, then the step. Newest first.
 
+## 3.7 Final go-over (in review)
+
+- 3.7.3 Every page tested again: Lighthouse, contrast, five screen sizes, all forms, offline mode
+- 3.7.2 All wording read and spelling checked. A fact sheet is ready for the school
+- 3.7.1 Last temporary pictures replaced, unused photos removed, and a sharing picture for each page on WhatsApp and Facebook
+
 ## 3.6 Trust and support pages (in review)
 
 - 3.6.3 School app: screenshots in the install window, and shortcuts to term dates, fees and news

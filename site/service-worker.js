@@ -5,7 +5,7 @@
 // When a file in SHELL is renamed, change it here too. Raise VERSION to clear old saved files.
 importScripts('/assets/js/outbox.js');
 
-const VERSION = 'school-files-v3.6.3';
+const VERSION = 'school-files-v3.7.3';
 const PAGES = 'school-pages';
 const SLOW = 4000; // milliseconds to wait before using a saved copy
 const MOST_PAGES = 40;
