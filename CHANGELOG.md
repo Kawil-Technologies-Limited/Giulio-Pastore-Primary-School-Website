@@ -2,6 +2,13 @@
 
 Version numbers read 3, then the phase, then the step. Newest first.
 
+## 3.4 News and calendar (in review)
+
+- 3.4.4 Parent circulars: the newest letter in an envelope, with the PDF and a list for older letters
+- 3.4.3 Events: a wall calendar with the 2027 term dates, public holidays, and past events by year
+- 3.4.2 Four stories moved from version 2 and rewritten
+- 3.4.1 School news: stories open in a reader that can read them aloud, with a template for the team
+
 ## 3.3 People and school life (in review)
 
 - 3.3.3 Boarding: who boards, fees, care, and a trunk to pack

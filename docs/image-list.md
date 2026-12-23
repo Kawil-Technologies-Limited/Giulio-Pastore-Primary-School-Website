@@ -14,6 +14,10 @@ The photos in `img/admissions`, `img/academics`, `img/life` and `img/staff` are 
 
 There is no photo of the dormitory or of lunch yet. Please take both.
 
+## News photos
+
+Each story has its own folder in `img/news`. The photos are copies from version 2. `hearts-in-action` photos are only 900 px wide, so send larger originals if the school has them.
+
 ## Contact photo
 
 `img/contact/parents.webp` (992 px) and `parents-720.webp` come from the version 2 "parent clinic" photo. A larger original, 1600 px or wider, will look sharper on computers.

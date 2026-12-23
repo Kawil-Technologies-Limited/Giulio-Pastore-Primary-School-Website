@@ -1,0 +1,62 @@
+/* Events page: a wall calendar whose pages tear off */
+
+.planner { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); overflow: clip; }
+.planner__grid { display: grid; gap: 1.5rem; }
+.planner .actions { margin-top: 1.75rem; }
+.planner .button--outline { color: #fff; }
+.planner .button--outline:hover { background: var(--royal-deep); }
+@media (min-width: 64rem) { .planner__grid { grid-template-columns: 1fr 31rem; gap: 4rem; align-items: center; } }
+
+.calendar { position: relative; align-self: start; width: 100%; max-width: 31rem; margin: 1.5rem auto 0; min-height: 36.5rem; perspective: 70rem; }
+/* The next pages, seen under the one on top */
+.calendar::before { content: ""; position: absolute; inset: 0.5rem 0.5rem -0.6rem; border-radius: 1rem; background: #c4cdee; }
+.calendar__page { position: relative; min-height: 36.5rem; border-radius: 1rem; background: #fff; color: var(--ink); box-shadow: 0 1.5rem 3rem -1.5rem rgb(23 32 77 / 0.7); }
+.calendar__page h2 { padding: 2.5rem 1.25rem 1.1rem; border-radius: 1rem 1rem 0 0; background: var(--sky); color: var(--ink); font-size: 2.25rem; text-align: center; }
+.calendar__plain { padding: 2rem 1.25rem; font-size: var(--step-1); }
+.calendar__rings { position: absolute; z-index: 3; top: -0.9rem; left: 0; right: 0; display: flex; justify-content: space-evenly; }
+.calendar__rings i { width: 0.8rem; height: 2.4rem; border: 3px solid #fff; border-radius: 1rem; background: var(--royal-deep); }
+.calendar__turn { position: absolute; z-index: 2; top: 1.9rem; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.calendar__turn:hover:not(:disabled) { background: rgb(255 255 255 / 0.45); }
+.calendar__turn:disabled { opacity: 0.35; cursor: default; }
+.calendar__turn svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.calendar__turn[data-turn="-1"] { left: 0.75rem; }
+.calendar__turn[data-turn="1"] { right: 0.75rem; }
+
+.month { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0.75rem 0.75rem 0; text-align: center; }
+.month > * { display: grid; place-items: center; height: 3rem; margin: 0; padding: 0; border: 0; background: none; font-weight: 400; font-variant-numeric: tabular-nums; }
+.month b { height: 2.25rem; font-size: 0.875rem; font-weight: 700; color: var(--ink-soft); }
+.month .in-term { background: linear-gradient(var(--sky-wash), var(--sky-wash)) center / 100% 2.4rem no-repeat; }
+.month .day { position: relative; z-index: 0; cursor: pointer; font-weight: 700; }
+.month .day::before { content: ""; position: absolute; z-index: -1; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 2px solid var(--royal); }
+.month .day--term::before, .month .day--event::before { background: var(--royal); }
+.month .day--term, .month .day--event { color: #fff; }
+.month .day--holiday::before { border-color: var(--ink-soft); background: #fff; }
+.month .day[aria-pressed="true"] { color: var(--ink); }
+.month .day[aria-pressed="true"]::before { background: var(--gold); border-color: var(--ink); }
+.month .is-today { font-weight: 700; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.calendar__note { margin: 0.75rem 1.25rem 0; padding: 0.9rem 0 1.25rem; border-top: 1px solid var(--line); }
+.calendar__note strong { display: block; font: 800 1.35rem / 1.1 var(--display); }
+
+/* The page that has just been torn off */
+.calendar__page.is-torn { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-origin: 12% 0; }
+
+.coming { display: grid; gap: 3.5rem; }
+@media (min-width: 64rem) { .coming { grid-template-columns: 1.5fr 1fr; gap: 5rem; align-items: start; } }
+.events { display: grid; margin-top: 1.75rem; }
+.events .event { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.event__day { align-self: start; padding: 0.55rem 0 0.5rem; border-radius: 0.6rem; background: var(--royal); color: #fff; font: 800 1.9rem / 1 var(--display); text-align: center; }
+.event__day span { display: block; font-size: 1.05rem; }
+.events h3 { padding-top: 0.25rem; }
+.events p { margin-top: 0.25rem; }
+#past .events { margin-top: 0; padding-bottom: 1.5rem; }
+#past .question summary { font: 800 var(--step-2) / 1.1 var(--display); }
+#past .question summary::after { top: 1.6rem; }
+#past .events .event { border-color: #bcd3e8; }
+#past .event__day { background: #fff; color: var(--royal-deep); }
+
+.holidays { padding: 1.75rem 1.5rem; border-radius: 1.5rem; background: var(--royal-wash); }
+.holidays h2 { font-size: var(--step-2); }
+.holidays ul { margin: 1.25rem 0; padding: 0; list-style: none; }
+.holidays li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.holidays h3 { font-size: 1.25rem; }
+.holidays time, .holidays > p { font-size: var(--step--1); color: var(--ink-soft); }
