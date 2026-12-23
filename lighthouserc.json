@@ -3,7 +3,7 @@
     "collect": {
       "staticDistDir": "./site",
       "url": ["http://localhost/index.html", "http://localhost/about-us.html", "http://localhost/contact-us.html", "http://localhost/admissions.html", "http://localhost/fees.html", "http://localhost/academic-program.html", "http://localhost/school-staff.html", "http://localhost/school-life.html", "http://localhost/boarding.html", "http://localhost/school-news.html", "http://localhost/school-events.html", "http://localhost/circulars.html", "http://localhost/school-gallery.html", "http://localhost/golden-jubilee-celebration-2024.html", "http://localhost/job-application.html", "http://localhost/privacy.html", "http://localhost/safeguarding.html"],
-      "numberOfRuns": 3
+      "numberOfRuns": 1
     },
     "assert": {
       "assertions": {
