@@ -55,7 +55,7 @@ for (const form of document.querySelectorAll('form[data-app-form]')) {
     const saved = { url: form.action, entries: [...new FormData(form)], savedAt: Date.now() };
     try {
       if (await self.outbox.post(saved)) {
-        status.textContent = 'Message sent. The school will reply to you.';
+        status.textContent = form.dataset.sent ?? 'Message sent. The school will reply to you.';
         form.reset();
         form.dispatchEvent(new Event('form-done'));
       } else {

@@ -5,7 +5,7 @@
 // When a file in SHELL is renamed, change it here too. Raise VERSION to clear old saved files.
 importScripts('/assets/js/outbox.js');
 
-const VERSION = 'school-files-v3.4.4';
+const VERSION = 'school-files-v3.5.3';
 const PAGES = 'school-pages';
 const SLOW = 4000; // milliseconds to wait before using a saved copy
 const MOST_PAGES = 40;
@@ -29,6 +29,14 @@ const SHELL = [
   '/assets/js/news.js',
   '/assets/js/calendar.js',
   '/assets/js/circulars.js',
+  '/assets/css/gallery.css',
+  '/assets/css/jubilee.css',
+  '/assets/css/vacancies.css',
+  '/assets/js/photos.js',
+  '/assets/js/gallery.js',
+  '/assets/js/jubilee.js',
+  '/assets/js/closing.js',
+  '/assets/js/vacancies.js',
   '/assets/js/about.js',
   '/assets/js/contact.js',
   '/assets/js/lists.js',
@@ -51,7 +59,7 @@ const SHELL = [
   '/manifest.json',
 ];
 // Saved after installing, so they open offline even if never visited. Add key pages as they are built.
-const KEY_PAGES = ['/', '/about-us.html', '/contact-us.html', '/admissions.html', '/fees.html', '/academic-program.html', '/boarding.html', '/school-staff.html', '/school-life.html', '/school-news.html', '/school-events.html', '/circulars.html'];
+const KEY_PAGES = ['/', '/about-us.html', '/contact-us.html', '/admissions.html', '/fees.html', '/academic-program.html', '/boarding.html', '/school-staff.html', '/school-life.html', '/school-news.html', '/school-events.html', '/circulars.html', '/school-gallery.html', '/golden-jubilee-celebration-2024.html', '/job-application.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

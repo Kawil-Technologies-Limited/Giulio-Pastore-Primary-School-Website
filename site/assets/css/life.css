@@ -21,4 +21,3 @@
 .line a::before { left: 16%; }
 .line a::after { right: 16%; }
 .line img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.pswp__caption { position: absolute; inset: auto 0 0; padding: 1rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom)); background: rgb(23 32 77 / 0.85); color: #fff; text-align: center; }

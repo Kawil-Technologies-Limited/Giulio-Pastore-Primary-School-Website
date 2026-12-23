@@ -4,9 +4,7 @@ import { join, relative } from 'node:path';
 import { pages, applyPartials, site } from './lib.mjs';
 
 // Pages planned for a later phase. Remove a name when its page is built.
-const planned = new Set([
-  'golden-jubilee-celebration-2024', 'job-application', 'privacy', 'safeguarding', 'school-gallery',
-]);
+const planned = new Set(['privacy', 'safeguarding']);
 
 const problems = [];
 for (const file of pages()) {

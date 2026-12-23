@@ -18,6 +18,10 @@ There is no photo of the dormitory or of lunch yet. Please take both.
 
 Each story has its own folder in `img/news`. The photos are copies from version 2. `hearts-in-action` photos are only 900 px wide, so send larger originals if the school has them.
 
+## Gallery and jubilee photos
+
+The photos in `img/gallery` and `img/jubilee` are copies from version 2, in two sizes. See [gallery.md](gallery.md) to replace them. Many sports photos carry a studio mark, and some tour photos carry the school badge. Use the originals without marks if you have them.
+
 ## Contact photo
 
 `img/contact/parents.webp` (992 px) and `parents-720.webp` come from the version 2 "parent clinic" photo. A larger original, 1600 px or wider, will look sharper on computers.

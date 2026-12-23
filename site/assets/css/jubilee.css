@@ -1,0 +1,68 @@
+/* Golden Jubilee: a cake with fifty candles, then the day hour by hour */
+
+.jubilee { background: linear-gradient(var(--ink), var(--royal-deep) 55%, var(--royal)); padding-bottom: clamp(3rem, 8vw, 7.5rem); overflow: clip; }
+.jubilee__grid { position: relative; z-index: 1; display: grid; }
+.jubilee .actions { margin-top: 1.75rem; min-height: 3.25rem; }
+.jubilee .button--outline { color: #fff; }
+.jubilee .button--outline:hover { background: var(--ink); }
+.cake { width: 100%; max-width: 35rem; margin: 0 auto; overflow: visible; }
+.cake__fifty { font: 800 34px var(--display); fill: var(--royal-deep); }
+@media (min-width: 64rem) { .jubilee__grid { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; } }
+
+.candle { stroke-linecap: round; }
+.flame { fill: var(--gold); transform-origin: 0 -26px; }
+.smoke { fill: none; stroke: #cfd6ee; stroke-width: 2; opacity: 0; }
+.cake__rays path { opacity: 0; }
+.cake.is-out .flame { opacity: 0; }
+.cake.is-out .cake__rays path { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .flame { animation: flicker 1.1s ease-in-out infinite alternate; }
+  .candle:nth-child(3n) .flame { animation-duration: 0.8s; }
+  .candle:nth-child(3n + 1) .flame { animation-duration: 1.4s; }
+  @keyframes flicker { from { scale: 1 1; rotate: -3deg; } to { scale: 0.86 1.14; rotate: 4deg; } }
+  .candle.is-out .flame { animation: puff 0.35s forwards; }
+  .candle.is-out .smoke { animation: rise-away 1.4s ease-out; }
+  @keyframes puff { 40% { scale: 1.3 0.6; rotate: 38deg; } to { scale: 0; opacity: 0; } }
+  @keyframes rise-away { 20% { opacity: 0.9; } from { transform: translateY(6px); } to { opacity: 0; transform: translateY(-26px); } }
+}
+
+.moments { display: grid; gap: clamp(2.5rem, 6vw, 4rem); margin-top: 2.5rem; padding: 0; }
+.moment { display: grid; gap: 1rem; }
+.moment__time { font: 800 clamp(3rem, 2.4rem + 3vw, 5.25rem) / 0.85 var(--display); color: var(--royal); font-variant-numeric: tabular-nums; }
+.moment__time span { font-size: 0.4em; }
+.moment h3 { font-size: var(--step-2); }
+.moment h3 + p { margin-top: 0.6rem; }
+.moment img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1.25rem; background: var(--sky-wash); }
+.moment--words { padding: 1.75rem 1.5rem; border-radius: 1.25rem; background: var(--royal-wash); }
+@media (min-width: 64rem) {
+  .moment { grid-template-columns: 15rem 1fr 31rem; gap: 2.5rem; align-items: center; }
+  .moment--words { grid-template-columns: 15rem 1fr; padding: 2.5rem; margin-inline: -2.5rem; }
+}
+
+#voices .voices { display: grid; gap: 3rem 4rem; margin-top: 2.5rem; }
+#voices img { width: 6.5rem; height: 6.5rem; margin-bottom: 1rem; border-radius: 50%; object-fit: cover; object-position: top; background: #fff; }
+#voices blockquote p { font: 700 var(--step-2) / 1.1 var(--display); text-wrap: balance; }
+#voices blockquote footer { margin: 0.9rem 0 0.5rem; color: var(--ink-soft); }
+#voices blockquote strong { display: block; color: var(--ink); }
+#voices .question { border-color: #bcd3e8; }
+#voices .question p { padding-bottom: 1rem; }
+@media (min-width: 64rem) { #voices .voices { grid-template-columns: 1fr 1fr; } }
+
+.guests { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; margin-top: 2rem; }
+.guests img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1.25rem; background: var(--sky-wash); }
+.guests h3 { margin-top: 0.75rem; }
+.guests p { font-size: var(--step--1); color: var(--ink-soft); }
+@media (min-width: 48rem) { .guests { grid-template-columns: repeat(5, 1fr); } }
+
+.film { background: var(--royal-deep); color: #fff; padding-block: var(--section); }
+.film__grid { display: grid; gap: 2rem; }
+@media (min-width: 64rem) { .film__grid { grid-template-columns: 1fr 1.8fr; gap: 4rem; align-items: center; } }
+.film__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.25rem; background: var(--ink); }
+.film__screen img, .film__screen iframe { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.film__screen a { display: block; height: 100%; }
+.film__screen span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 0.9rem 1.5rem 0.9rem 3.25rem; border-radius: 0.5rem; background: var(--gold); color: var(--ink); font-weight: 700; white-space: nowrap; }
+.film__screen span::before { content: ""; position: absolute; left: 1.4rem; top: 50%; translate: 0 -50%; border: solid transparent; border-width: 0.6rem 0 0.6rem 1rem; border-left-color: var(--ink); }
+.film__screen a:hover span { background: #ffe08c; }
+
+/* One button per line on phones, so the cake does not move when the font arrives */
+@media (max-width: 40rem) { .page-hero .actions { display: grid; justify-items: start; } }
