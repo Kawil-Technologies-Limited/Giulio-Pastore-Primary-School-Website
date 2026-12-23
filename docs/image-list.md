@@ -8,6 +8,12 @@ Remove a row when its image has been replaced (step 3.7.1).
 | `style-guide.html` | placehold.co "Debate team" | Debate champions photo, 1200 px |
 | `style-guide.html` | placehold.co "Charity visit" | Hearts in Action photo, 1200 px |
 
+## Photos for phases 3.2 and 3.3
+
+The photos in `img/admissions`, `img/academics`, `img/life` and `img/staff` are small copies from the version 2 website. Photos in `img/life` come in two sizes. Replace both, such as `sport-1.webp` (1200 px) and `sport-1-480.webp`.
+
+There is no photo of the dormitory or of lunch yet. Please take both.
+
 ## Contact photo
 
 `img/contact/parents.webp` (992 px) and `parents-720.webp` come from the version 2 "parent clinic" photo. A larger original, 1600 px or wider, will look sharper on computers.

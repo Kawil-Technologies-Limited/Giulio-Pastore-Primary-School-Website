@@ -53,6 +53,3 @@
 
 .apply { display: grid; gap: 2rem; }
 @media (min-width: 64rem) { .apply { grid-template-columns: 1fr 1.25fr; gap: 5rem; } .apply > :first-child { position: sticky; top: 8rem; align-self: start; } }
-
-.ask { display: grid; gap: 1.5rem; }
-@media (min-width: 64rem) { .ask { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }

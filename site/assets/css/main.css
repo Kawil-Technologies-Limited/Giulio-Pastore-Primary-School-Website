@@ -370,6 +370,16 @@
   .invite .button--outline { color: #fff; }
   .invite .button--outline:hover { background: var(--ink); }
 
+  /* Ticked points, the three leaders, and questions beside a heading */
+  .ticks { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+  .ticks li { position: relative; padding-left: 2rem; }
+  .ticks li::before { content: ""; position: absolute; left: 0.3rem; top: 0.35rem; width: 0.5rem; height: 0.95rem; border: solid var(--royal); border-width: 0 3px 3px 0; rotate: 42deg; }
+  .leaders { display: grid; gap: 2rem; margin: 2.5rem 0; }
+  @media (max-width: 39.99rem) { .leaders .portrait { display: grid; grid-template-columns: 8rem 1fr; gap: 1.25rem; align-items: center; } .leaders figcaption { margin: 0; } }
+  @media (min-width: 40rem) { .leaders { grid-template-columns: repeat(3, 1fr); } }
+  .ask { display: grid; gap: 1.5rem; }
+  @media (min-width: 64rem) { .ask { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
+
   /* School day: a real sequence, so it is drawn as a line of times */
   .day { display: grid; gap: 0; padding: 0; list-style: none; }
   .day li { position: relative; display: grid; grid-template-columns: 4rem 1fr; gap: 2.75rem; padding-bottom: 1.5rem; }

@@ -2,6 +2,12 @@
 
 Version numbers read 3, then the phase, then the step. Newest first.
 
+## 3.3 People and school life (in review)
+
+- 3.3.3 Boarding: who boards, fees, care, and a trunk to pack
+- 3.3.2 School life: sport, faith, clubs, food and health, outreach and tours, with photos on a washing line
+- 3.3.1 Staff and leadership: leaders, all teams, a search, and who to ask
+
 ## 3.2 Joining the school (in review)
 
 - 3.2.3 Academic programmes: subjects on a bookshelf, three stages, the school day and following progress
