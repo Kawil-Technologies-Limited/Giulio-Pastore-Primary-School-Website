@@ -2,7 +2,7 @@
 
 /*
   X-Robots-Tag: noindex
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://giuliopastore.sc.ug https://placehold.co; connect-src 'self' https://getform.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://getform.io; frame-src https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://getform.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://getform.io; frame-src https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -16,4 +16,3 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # At launch (3.8.2): delete the "X-Robots-Tag: noindex" line above so Google can list the site.
-# At final go-over (3.7.1): delete giuliopastore.sc.ug and placehold.co from img-src.
