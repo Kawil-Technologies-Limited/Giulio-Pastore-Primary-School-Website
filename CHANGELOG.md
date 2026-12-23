@@ -2,6 +2,12 @@
 
 Version numbers read 3, then the phase, then the step. Newest first.
 
+## 3.2 Joining the school (in review)
+
+- 3.2.3 Academic programmes: subjects on a bookshelf, three stages, the school day and following progress
+- 3.2.2 Fees and requirements: a payment slip and shopping list for each class, all fees, and how to pay
+- 3.2.1 Admissions: a height chart that finds the class, five steps, papers to bring and a form
+
 ## 3.1 First impression (in review)
 
 - 3.1.3 Contact us: message form, people to call, office hours and a map
