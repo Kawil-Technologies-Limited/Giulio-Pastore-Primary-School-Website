@@ -47,5 +47,6 @@ It finds broken links, missing photo descriptions and pages with an old header. 
 - [Add a parent circular](docs/circulars.md)
 - [Add photos to the gallery](docs/gallery.md)
 - [Open and close vacancies](docs/vacancies.md)
+- [Approve privacy and safeguarding, and count visits](docs/trust.md)
 - [The school app and offline mode](docs/school-app.md)
 - [Temporary images to replace](docs/image-list.md)

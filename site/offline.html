@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>You are offline | Giulio Pastore Primary School, Kitgum</title>
-  <meta name="description" content="You are offline. Pages you have already opened still work, and here are the main school contacts and term dates.">
+  <meta name="description" content="You are not connected to the internet. Pages you opened before still work on this phone.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#3850b2">
   <link rel="manifest" href="/manifest.json">
@@ -13,8 +13,10 @@
   <link rel="preload" href="/assets/fonts/bricolage-condensed.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/andika-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/support.css">
   <script src="/assets/js/main.js" type="module"></script>
   <script src="/assets/js/app.js" type="module"></script>
+  <script src="/assets/js/lamp.js" type="module"></script>
 </head>
 <body>
 <!-- header:start (shared: edit partials/header.html, then run "npm run sync") -->
@@ -47,23 +49,29 @@
 <!-- header:end -->
 
 <main id="main">
-<section class="section">
-  <div class="wrap stack">
-    <h1>You are offline</h1>
-    <p class="lede">This page is not saved on your phone yet. Connect to the internet and try again, or use what is saved below.</p>
-    <div class="actions">
-      <button class="button" type="button" data-reload>Try again</button>
-      <a class="button button--outline" href="/">Go to the homepage</a>
+<section class="night" data-night>
+  <svg class="night__stars" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="60" cy="70" r="2"/><circle cx="140" cy="30" r="1.6"/><circle cx="230" cy="90" r="2.2"/><circle cx="320" cy="40" r="1.6"/><circle cx="400" cy="110" r="2"/><circle cx="90" cy="150" r="1.5"/><circle cx="480" cy="60" r="2"/><circle cx="560" cy="130" r="1.6"/><circle cx="640" cy="40" r="2.2"/><circle cx="720" cy="100" r="1.6"/><circle cx="800" cy="50" r="2"/><circle cx="870" cy="140" r="1.7"/><circle cx="950" cy="70" r="2.2"/><circle cx="1040" cy="120" r="1.6"/><circle cx="1120" cy="45" r="2"/><circle cx="1170" cy="150" r="1.6"/></svg>
+  <div class="wrap night__grid">
+    <div class="night__words">
+      <h1>The network is off. The lamp is on</h1>
+      <p class="lede" data-net>You are offline. This page is not saved on your phone, but you can still use what is below.</p>
+      <div class="actions">
+        <button class="button button--gold" type="button" data-reload>Try again</button>
+        <a class="button button--outline" href="/">Go to the homepage</a>
+      </div>
     </div>
+    <button class="lamp" type="button" data-lamp aria-pressed="true" aria-label="Lamp">
+      <svg viewBox="0 0 240 320" aria-hidden="true"><circle class="lamp__glow" cx="120" cy="170" r="118"/><path class="lamp__metal" d="M78 92a42 46 0 0 1 84 0" fill="none" stroke-width="7"/><path class="lamp__metal lamp__fill" d="M84 92h72l12 26H72zM66 236h108l14 48H52z"/><path class="lamp__glass" d="M76 118h88q26 58 4 118H72q-22-60 4-118z"/><path class="lamp__flame" d="M120 144c26 34 24 74 0 78-24-4-26-44 0-78z"/><path class="lamp__metal lamp__fill" d="M108 222h24v14h-24z"/></svg>
+    </button>
   </div>
 </section>
 <section class="section section--sky">
-  <div class="wrap">
-    <div class="section__intro"><h2>Pages saved on this phone</h2></div>
-    <ul class="saved-pages" data-saved-pages><li>Open pages while you are online and they will be listed here.</li></ul>
+  <div class="wrap ask">
+    <h2>Read by lamplight</h2>
+    <div><p>These pages are saved on your phone:</p><ul class="saved-pages" data-saved-pages><li>Open pages while you are online and they will be listed here.</li></ul></div>
   </div>
 </section>
-<section class="section ">
+<section class="section">
   <div class="wrap">
     <div class="section__intro"><h2>Term dates for 2027</h2></div>
     <ul class="terms">
@@ -71,6 +79,7 @@
       <li><h3>Term 2</h3><p>24 May to 20 August</p></li>
       <li><h3>Term 3</h3><p>13 September to 3 December</p></li>
     </ul>
+    <p class="night__call">Calls work without internet: <a href="tel:+256774232363">0774 232 363</a></p>
   </div>
 </section>
 </main>
@@ -169,6 +178,14 @@
   <div class="actions">
     <button class="button button--gold button--small" type="button" data-install-now>Install</button>
     <button class="button button--quiet button--small" type="button" data-install-later>Not now</button>
+  </div>
+</aside>
+<aside class="install-card install-card--plain" data-count-card hidden aria-labelledby="count-title">
+  <h2 class="h3" id="count-title">May we count your visit?</h2>
+  <p>Google Analytics would tell us which pages help parents most. It does not tell us your name. <a href="/privacy.html">Read about privacy</a></p>
+  <div class="actions">
+    <button class="button button--quiet button--small" type="button" data-count="yes">Yes, count it</button>
+    <button class="button button--quiet button--small" type="button" data-count="no">No, thank you</button>
   </div>
 </aside>
 <p class="status-bar" role="status" data-status hidden></p>

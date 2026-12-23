@@ -13,8 +13,10 @@
   <link rel="preload" href="/assets/fonts/bricolage-condensed.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/andika-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/support.css">
   <script src="/assets/js/main.js" type="module"></script>
   <script src="/assets/js/app.js" type="module"></script>
+  <script src="/assets/js/lost.js" type="module"></script>
 </head>
 <body>
 <!-- header:start (shared: edit partials/header.html, then run "npm run sync") -->
@@ -47,12 +49,21 @@
 <!-- header:end -->
 
 <main id="main">
-<section class="section">
-  <div class="wrap stack">
-    <h1>We cannot find that page</h1>
-    <p class="lede">The address may have changed, or the page may still be in progress.</p>
-    <div class="actions">
-      <a class="button" href="/">Go to the homepage</a>
+<section class="corridor">
+  <div class="wrap">
+    <h1>This room is empty</h1>
+    <p class="lede">We looked everywhere, but the page is not here. The address may have changed.</p>
+    <p class="corridor__guess" data-guess hidden>Were you looking for <a href="/"></a>?</p>
+    <ul class="doors" aria-label="Pages to try">
+      <li><a class="door" href="/admissions.html"><span class="door__room"><span>Join the school</span></span><span class="door__leaf"><span class="door__sign">Admissions</span></span></a></li>
+      <li><a class="door" href="/fees.html"><span class="door__room"><span>What to pay and bring</span></span><span class="door__leaf"><span class="door__sign">Fees</span></span></a></li>
+      <li><a class="door" href="/school-news.html"><span class="door__room"><span>What happened lately</span></span><span class="door__leaf"><span class="door__sign">News</span></span></a></li>
+      <li><a class="door" href="/contact-us.html"><span class="door__room"><span>Talk to a person</span></span><span class="door__leaf"><span class="door__sign">Contact</span></span></a></li>
+    </ul>
+  </div>
+  <div class="corridor__floor">
+    <div class="wrap actions">
+      <a class="button button--gold" href="/">Go to the homepage</a>
       <a class="button button--outline" href="tel:+256774232363">Call the school</a>
     </div>
   </div>
@@ -153,6 +164,14 @@
   <div class="actions">
     <button class="button button--gold button--small" type="button" data-install-now>Install</button>
     <button class="button button--quiet button--small" type="button" data-install-later>Not now</button>
+  </div>
+</aside>
+<aside class="install-card install-card--plain" data-count-card hidden aria-labelledby="count-title">
+  <h2 class="h3" id="count-title">May we count your visit?</h2>
+  <p>Google Analytics would tell us which pages help parents most. It does not tell us your name. <a href="/privacy.html">Read about privacy</a></p>
+  <div class="actions">
+    <button class="button button--quiet button--small" type="button" data-count="yes">Yes, count it</button>
+    <button class="button button--quiet button--small" type="button" data-count="no">No, thank you</button>
   </div>
 </aside>
 <p class="status-bar" role="status" data-status hidden></p>
