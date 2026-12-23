@@ -29,6 +29,17 @@ Pages always come from the internet first, so visitors see the latest news. This
 - Added a page parents need offline? Add its address to `KEY_PAGES` in `service-worker.js`.
 - Renamed a stylesheet, script or font? Update `SHELL` in `service-worker.js` and raise `VERSION`.
 
+## Pictures and shortcuts
+
+Android shows the pictures in `site/assets/img/app` before installing. Take new ones after a big design change: four phone pictures of 780 × 1688 pixels and one computer picture of 1440 × 900. Shortcuts appear when someone holds a finger on the app icon. Both lists are in `site/manifest.json`.
+
+## Test on a real phone before launch
+
+1. On Android, open the preview in Chrome. Open two pages, tap Install, and open the school from the home screen.
+2. On iPhone, open it in Safari and follow the steps on our card.
+3. On both, turn on flight mode. Open Fees, then a page you never opened. The lamp page should appear.
+4. Still in flight mode, send a message from Contact. Turn flight mode off and check that it arrives.
+
 ## Test it
 
 1. Open the Netlify preview in Chrome. Offline mode also works on Live Server.

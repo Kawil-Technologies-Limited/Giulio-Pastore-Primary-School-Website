@@ -1,0 +1,54 @@
+/* Page not found, thank you, and offline */
+
+/* Page not found: a corridor of classroom doors. A door opens before you go in */
+.corridor { display: grid; align-content: space-between; background: linear-gradient(var(--royal-deep), var(--royal)); color: #fff; padding-top: clamp(2rem, 6vw, 4.5rem); }
+.corridor .lede { max-width: 36rem; }
+.corridor__guess { margin-top: 1.25rem; font-size: var(--step-1); }
+.corridor__guess[hidden] { display: none; }
+.corridor__guess a { color: var(--gold); font-weight: 700; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+.door { position: relative; display: block; height: 11rem; border: 8px solid #fff; border-bottom: 0; border-radius: 0.6rem 0.6rem 0 0; background: #fff; color: var(--ink); text-decoration: none; perspective: 50rem; }
+.door__room { position: absolute; inset: 0; display: grid; place-items: center; padding: 0.75rem 0.75rem 0.75rem 38%; background: var(--gold); font-weight: 700; line-height: 1.3; }
+.door__leaf { position: absolute; inset: 0; display: grid; justify-items: center; align-content: start; padding-top: 1.5rem; background: var(--sky); transform-origin: left; transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.door__leaf::after { content: ""; position: absolute; right: 0.8rem; top: 55%; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--ink); }
+.door__sign { padding: 0.4rem 0.8rem; border-radius: 0.3rem; background: #fff; font: 800 1.35rem / 1.1 var(--display); }
+.door:is(:hover, :focus-visible, :active) .door__leaf { transform: rotateY(-68deg); }
+.corridor :focus-visible { outline-color: var(--gold); }
+.corridor__floor { padding-block: 1.75rem clamp(2.5rem, 6vw, 4rem); border-top: 8px solid var(--sky); background: var(--royal-deep); }
+.corridor .button--outline, .night .button--outline { color: #fff; }
+.corridor .button--outline:hover, .night .button--outline:hover { background: var(--ink); color: #fff; }
+@media (min-width: 48rem) { .doors { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } .door { height: 19rem; } .door__leaf { padding-top: 3rem; } .door__sign { font-size: 1.6rem; } }
+
+/* Thank you: a paper plane lands beside the words */
+.flight { position: relative; overflow: clip; background: linear-gradient(var(--royal-deep), var(--royal)); color: #fff; }
+.flight__sky { width: 100%; min-width: 46rem; margin-left: min(0px, calc(100vw - 46rem)); overflow: visible; }
+.flight__trail { fill: none; stroke: #fff; stroke-width: 3; opacity: 0.35; stroke-dasharray: 0.008 0.012; }
+.flight__plane { offset-path: path("M-40 380C180 360 250 120 430 120s120 220 280 190S930 60 1010 60"); offset-distance: 100%; }
+.flight__words { padding-block: 0 clamp(2.5rem, 7vw, 5rem); }
+@media (min-width: 64rem) { .flight__sky { height: 22rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .flight__plane { animation: fly 2.6s cubic-bezier(0.4, 0.1, 0.3, 1); }
+  @keyframes fly { from { offset-distance: 0%; } }
+}
+
+/* Offline: night, stars and a lamp that the visitor can turn on and off */
+.night { position: relative; background: var(--royal-deep); color: #fff; overflow: clip; }
+.night__stars { position: absolute; inset: 0 0 auto; width: 100%; height: 3rem; fill: #fff; }
+.night__grid { position: relative; display: grid; gap: 1rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
+.night .actions { margin-top: 1.75rem; }
+.night :focus-visible { outline-color: var(--gold); }
+.night__call { margin-top: 2rem; font-weight: 700; }
+.lamp { justify-self: center; width: min(15rem, 70%); padding: 0; border: 0; background: none; cursor: pointer; }
+.lamp svg { width: 100%; overflow: visible; }
+.lamp__metal { stroke: var(--sky); }
+.lamp__fill { fill: var(--sky); stroke: none; }
+.lamp__glass { fill: #fff; opacity: 0.18; }
+.lamp__glow { fill: var(--gold); opacity: 0.22; }
+.lamp__flame { fill: var(--gold); transform-origin: 120px 222px; }
+.lamp[aria-pressed="false"] :is(.lamp__glow, .lamp__flame) { opacity: 0; }
+.lamp__glow, .lamp__flame { transition: opacity 0.3s; }
+@media (min-width: 64rem) { .night__stars { height: 7rem; } .night__grid { grid-template-columns: 1.6fr 1fr; align-items: center; } .lamp { width: 20rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lamp__flame { animation: flicker 2.4s ease-in-out infinite; }
+  @keyframes flicker { 30% { transform: scale(0.94, 1.05); } 55% { transform: scale(1.04, 0.95); } 80% { transform: scale(0.97, 1.03); } }
+}

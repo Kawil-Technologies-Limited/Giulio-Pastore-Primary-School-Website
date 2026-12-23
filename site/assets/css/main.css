@@ -186,6 +186,9 @@
   @media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 64rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
 
+  /* Remove this note, and its rule, when the school has approved the page */
+  .draft-note { background: var(--gold); padding-block: 0.75rem; }
+
   /* Important notice */
   .notice { border-left: 6px solid var(--red); background: #fdeeef; padding: 1rem 1.25rem; }
   .notice strong { color: var(--red-deep); }
@@ -417,6 +420,9 @@
   .install-card .actions { grid-column: 1 / -1; }
   .install-card .button--gold { flex: 1; }
   .status-bar { padding: 0.75rem 1.1rem; background: var(--ink); color: #fff; }
+  .install-card--plain { display: block; }
+  .install-card--plain .actions { margin-top: 0.9rem; }
+  .install-card--plain .button { flex: 1; }
   .install-card[hidden], .status-bar[hidden], [data-install][hidden] { display: none; }
   .install-card ~ .status-bar { z-index: 26; }
   @media (min-width: 64rem) { .install-card, .status-bar { inset: auto 1.5rem 1.5rem auto; width: 27rem; } }

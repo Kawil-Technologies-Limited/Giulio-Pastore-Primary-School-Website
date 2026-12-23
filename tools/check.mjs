@@ -3,9 +3,6 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pages, applyPartials, site } from './lib.mjs';
 
-// Pages planned for a later phase. Remove a name when its page is built.
-const planned = new Set(['privacy', 'safeguarding']);
-
 const problems = [];
 for (const file of pages()) {
   const html = readFileSync(file, 'utf8');
@@ -28,7 +25,6 @@ for (const file of pages()) {
   for (const [, url] of live.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
     if (url.startsWith('//')) continue;
     const target = url.endsWith('/') ? `${url}index.html` : url;
-    if (planned.has(target.slice(1).replace(/\.html$/, ''))) continue;
     if (!existsSync(join(site, target))) report(`broken link: ${url}`);
   }
 }

@@ -52,6 +52,7 @@
     post,
     add: (form) => run('readwrite', (store) => store.add(form)),
     all: () => run('readonly', (store) => store.getAll()),
+    clear: () => run('readwrite', (store) => store.clear()),
     // One sender at a time, so a page and the background worker never send the same form twice
     sendAll: () => (navigator.locks ? navigator.locks.request('school-outbox', sendWaiting) : sendWaiting()),
   };

@@ -1,5 +1,6 @@
 // The school app: installing, working offline and sending saved forms.
 import './outbox.js';
+import { answer, setAnswer, start } from './visits.js';
 
 const statusBar = document.querySelector('[data-status]');
 let hideTimer;
@@ -77,6 +78,18 @@ for (const form of document.querySelectorAll('form[data-app-form]')) {
   });
 }
 
+/* Counting visits. The visitor is asked once, and can change the answer on the privacy page */
+const countCard = document.querySelector('[data-count-card]');
+const nothingOpen = () => !document.querySelector('dialog[open], .install-card:not([hidden])');
+start();
+if (!answer() && navigator.onLine) setTimeout(() => { if (nothingOpen() && !answer()) countCard.hidden = false; }, 9000);
+for (const button of countCard.querySelectorAll('[data-count]')) {
+  button.addEventListener('click', () => {
+    setAnswer(button.dataset.count === 'yes');
+    countCard.hidden = true;
+  });
+}
+
 /* Installing. The browser only allows it after the visitor taps a button. */
 const card = document.querySelector('[data-install-card]');
 const installButtons = document.querySelectorAll('[data-install]');
@@ -93,7 +106,7 @@ function offerInstall() {
   showInstallButtons(true);
   if (Date.now() - Number(remember.get('install-later') ?? 0) < WAIT) return;
   // Wait until the visitor has shown interest: the second page, or 20 seconds on the first
-  setTimeout(() => { if (!document.querySelector('dialog[open]')) card.hidden = false; }, visits > 1 ? 1500 : 20000);
+  setTimeout(() => { if (nothingOpen()) card.hidden = false; }, visits > 1 ? 1500 : 20000);
 }
 function showAppleSteps() {
   card.querySelector('[data-install-text]').textContent = 'Tap the Share button in your browser, then choose “Add to Home Screen”.';
