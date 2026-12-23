@@ -32,7 +32,7 @@ They are the same on every page, so never edit them inside a page.
 npm run check
 ```
 
-It finds broken links, missing photo descriptions and pages with an old header. GitHub runs the same check, plus Lighthouse, on every pull request.
+It finds broken links, missing photo descriptions and pages with an old header. `npm run check:launch` lists what is left before the website can open. GitHub runs the first check, and Lighthouse, on every pull request.
 
 ## Guides
 
@@ -48,5 +48,6 @@ It finds broken links, missing photo descriptions and pages with an old header. 
 - [Add photos to the gallery](docs/gallery.md)
 - [Open and close vacancies](docs/vacancies.md)
 - [Approve privacy and safeguarding, and count visits](docs/trust.md)
+- [Launch day, step by step](docs/launch.md)
 - [The school app and offline mode](docs/school-app.md)
-- [Temporary images to replace](docs/image-list.md)
+- [Photos to take and replace](docs/image-list.md)

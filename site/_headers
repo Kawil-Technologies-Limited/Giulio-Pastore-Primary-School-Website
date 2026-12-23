@@ -15,4 +15,4 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# At launch (3.8.2): delete the "X-Robots-Tag: noindex" line above so Google can list the site.
+# On launch day: delete the "X-Robots-Tag: noindex" line above so Google can list the site. See docs/launch.md
